@@ -1,6 +1,5 @@
 target/
 out/
-build/
 bin/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
