@@ -1,0 +1,71 @@
+# Reglas de asistencia
+
+Cada regla con la clase que la implementa. Las clases que ya existen están en schedule-service, en `architecture/model`.
+
+## Turnos
+
+| Regla | Clase | Estado |
+|---|---|---|
+| Un turno tiene hora de entrada y hora de salida | `Shift` | Hecho |
+| Si la salida no es posterior a la entrada, el turno termina al día siguiente | `Shift.endsNextDay` | Hecho |
+| Si la entrada y la salida son iguales, dura 24 horas | `Shift.duration` | Hecho |
+
+Los casos están en `ShiftTest`:
+
+| Turno | Termina al día siguiente | Duración |
+|---|---|---|
+| 08:00 a 15:00 | No | 7 horas |
+| 22:00 a 08:00 | Sí | 10 horas |
+| 08:00 a 08:00 | Sí | 24 horas |
+
+## Tipos de horario
+
+Todos cumplen la interfaz `Timetable`, que recibe una fecha y devuelve sus turnos. Si ese día no se trabaja, devuelve una lista vacía.
+
+| Horario | Cómo funciona | Ejemplo | Clase | Estado |
+|---|---|---|---|---|
+| Corrido | Un turno en los días de la semana elegidos | Oficina, de lunes a viernes de 08:00 a 15:00 | `ContinuousTimetable` | Hecho |
+| Partido | Un turno de mañana y otro de tarde en los días elegidos | Tienda, de 09:00 a 13:00 y de 17:00 a 21:00 | `SplitTimetable` | Hecho |
+| Guardias | Un turno solo en fechas concretas | Guardia de 24 horas un sábado | `OnCallTimetable` | Hecho |
+| Rotatorio | Cambia de turno cada semana y vuelve a empezar | Mañana, tarde y noche | | Falta |
+
+Los casos están en `TimetableTest`.
+
+A tener en cuenta: un turno de noche pertenece al día en que empieza. `shiftsOn` del día siguiente no lo devuelve, aunque el turno siga en marcha.
+
+## Fichar
+
+Está decidido, pero todavía no está en el código:
+
+1. El empleado entra en su cuenta y pulsa «Fichar».
+2. Recibe un código de 6 cifras, que también se ve como QR.
+3. En el puesto de fichaje de la empresa, teclea el número o escanea el QR.
+4. Queda registrada la entrada o la salida.
+
+| Regla | Estado |
+|---|---|
+| El código es nuevo cada vez, vale un minuto y se usa una sola vez | Falta |
+| Hace falta tener cuenta; no hay invitados | Falta |
+| Solo se puede fichar con un contrato vigente | Falta |
+
+## Quién puede hacer qué
+
+Tampoco está en el código:
+
+| Acción | Propietario de la empresa | Empleado |
+|---|---|---|
+| Crear la empresa, definir horarios y añadir empleados | Sí | No |
+| Ver la asistencia y las incidencias | De toda su empresa | Solo las suyas |
+| Fichar | Solo si también es empleado | Sí |
+
+## Lo que exige el guion y falta
+
+| Regla | Servicio previsto |
+|---|---|
+| Asignar un horario a una persona o grupo durante un periodo | schedule-service |
+| Estado del día: presente, ausente, retraso, salida pendiente o incidencia | attendance-service e incident-service |
+| Horas trabajadas o diferencia con el horario esperado | attendance-service |
+| Error si la persona no existe | user-service |
+| Error si el fichaje está duplicado o no tiene sentido, como una salida sin entrada | attendance-service |
+| Error si no hay horario asignado o la fecha está fuera del periodo | schedule-service |
+| Error si faltan datos | Todos |
