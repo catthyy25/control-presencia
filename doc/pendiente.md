@@ -4,9 +4,9 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: leer del JSON el horario corrido.** `JsonContinuousTimetableDeserializer` está escrita, pero no está en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto, y dar permiso para añadir Gson.
+**Siguiente tarea: leer del JSON el horario partido y elegir el tipo.** `JsonSplitTimetableDeserializer` y `JsonTimetableDeserializer` están escritas, pero no están en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
 
-Después van los otros tres horarios y responder 400 si el JSON está mal escrito.
+Después van las guardias, el rotatorio y responder 400 si el JSON está mal escrito.
 
 ## Plan hasta la entrega
 

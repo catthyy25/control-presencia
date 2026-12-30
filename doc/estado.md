@@ -6,14 +6,14 @@ Revisado el 30 de diciembre de 2026.
 
 | Servicio | Para qué será | Estado | Tests |
 |---|---|---|---|
-| schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, y crear un contrato o un horario | 21 |
+| schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, crear un contrato o un horario, y leer del JSON el corrido | 22 |
 | user-service | Cuentas, empleados y empresas | Solo el esqueleto | 0 |
 | auth-service | Inicio de sesión | Solo el esqueleto | 0 |
 | attendance-service | Fichajes, horas trabajadas e histórico | Solo el esqueleto | 0 |
 | incident-service | Retrasos, ausencias y olvidos de fichaje | Solo el esqueleto | 0 |
 | calendar-service | Días laborables, festivos y vacaciones | Solo el esqueleto | 0 |
 
-Los 21 tests pasan con Java 27. Todavía no hay rutas HTTP, base de datos ni páginas, y ningún servicio se puede arrancar.
+Los 22 tests pasan con Java 27. Todavía no hay rutas HTTP, base de datos ni páginas, y ningún servicio se puede arrancar.
 
 «Solo el esqueleto» significa que tiene su `pom.xml`, sus carpetas y un `Main` vacío.
 
@@ -29,8 +29,9 @@ Los 21 tests pasan con Java 27. Todavía no hay rutas HTTP, base de datos ni pá
 - **Crear un contrato:** `CreateContractOperation` comprueba que el horario existe, crea el contrato con un UUID nuevo, lo guarda y responde 201. Si el horario no existe, responde 404.
 - **Validación:** `ContractValidator` comprueba los datos antes de crear el contrato. Si algo falla, la respuesta es 400 con el motivo. No comprueba que el empleado y la empresa existan, porque eso depende de user-service.
 - **Crear un horario:** `CreateTimetableOperation` convierte en un horario el texto que llega, lo guarda con un UUID nuevo y responde 201. Todavía no controla que el texto esté mal escrito.
-- **Puertos:** `ContractStore` guarda contratos, `TimetableStore` guarda y busca horarios, y `TimetableDeserializer` convierte un texto en un horario. Aún no tienen adaptador. En los tests se usan sustitutos en memoria.
-- **Tests:** `ShiftTest` y `TimetableTest`, con 3 cada uno, y `RotatingTimetableTest`, `ContractTest` y `ContractStatusTest`, con 2. `CreateContractOperationTest` tiene 3 y `ContractValidatorTest`, 5, y `CreateTimetableOperationTest`, 1.
+- **Leer del JSON:** `JsonContinuousTimetableDeserializer` convierte un JSON en un horario corrido. Primero rellena `ContinuousTimetableDto` con Gson 2.15.0 y con eso crea el horario.
+- **Puertos:** `ContractStore` guarda contratos, `TimetableStore` guarda y busca horarios, y `TimetableDeserializer` convierte un texto en un horario. Los dos almacenes aún no tienen adaptador. En los tests se usan sustitutos en memoria.
+- **Tests:** `ShiftTest` y `TimetableTest`, con 3 cada uno, y `RotatingTimetableTest`, `ContractTest` y `ContractStatusTest`, con 2. `CreateContractOperationTest` tiene 3 y `ContractValidatorTest`, 5, y `CreateTimetableOperationTest` y `JsonContinuousTimetableDeserializerTest`, 1 cada uno.
 
 El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia.md).
 
@@ -64,4 +65,4 @@ Las decisiones que aún hay que tomar están en [pendiente.md](pendiente.md#deci
 | 24 nov | Se crea el proyecto, con los seis servicios y las carpetas de la arquitectura hexagonal |
 | 29 dic | Turnos y horarios corrido, partido y de guardias, con sus tests. Se corrigen los `pom.xml`, los nombres de los paquetes y el `.gitignore` |
 | 29 dic | Se crea esta documentación |
-| 30 dic | Horario rotatorio, contrato, estado del contrato y operaciones de crear un contrato, con su validación, y crear un horario, con sus tests |
+| 30 dic | Horario rotatorio, contrato, estado del contrato y operaciones de crear un contrato, con su validación, y crear un horario, y lectura del horario corrido desde JSON, con sus tests |
