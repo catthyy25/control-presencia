@@ -33,7 +33,7 @@ Este archivo describe el proyecto, pero manda el código: si algo no está progr
 
 Dentro de cada servicio, en `src/main/java/software/ulpgc/<servicio>/`:
 
-- `architecture/`: `model`, `domain`, `usecases` y `ports`.
+- `architecture/`: `model`, `domain`, `operations` y `ports`.
 - `infrastructure/`: adaptadores de `persistence` y `serialization`.
 
 ## Comandos

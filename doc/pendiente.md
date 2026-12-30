@@ -4,13 +4,9 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: el contrato.** `Contract` y sus tests están escritos, pero no están en el proyecto:
+**Siguiente tarea: validar los datos al crear un contrato.** `ContractValidator` está escrito, pero no está en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
 
-1. catthyy25 revisa el código, que está en el chat del proyecto, y da el visto bueno o pide cambios.
-2. Se incluye en schedule-service y se pasan todos los tests con Java 27.
-3. Se actualizan `estado.md`, `reglas-de-asistencia.md` y `arquitectura.md`, y catthyy25 hace el commit.
-
-Después va el estado del contrato.
+Después va crear un horario.
 
 ## Plan hasta la entrega
 
@@ -34,9 +30,9 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 
 ## 1. schedule-service
 
-- [ ] Contrato: une a un empleado con una empresa y su horario, entre dos fechas.
 - [ ] Excepciones a un horario. El guion las nombra y la rúbrica las cuenta.
-- [ ] Casos de uso y puertos: crear un horario, asignarlo y consultarlo.
+- [ ] Validar los datos al crear un contrato.
+- [ ] Casos de uso y puertos: crear un horario y consultarlo.
 - [ ] Guardar los datos y crear las rutas HTTP.
 
 ## 2. user-service y auth-service

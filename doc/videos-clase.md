@@ -42,7 +42,7 @@ La kata 2, de ficheros y codificación, solo haría falta si se leen o exportan 
 |---|---|---|
 | Parámetros en la ruta (`/hola/{name}`) y en la consulta (`?n=10`) | [1:58](https://www.youtube.com/watch?v=HaR-HHDu0BY&t=118s) | La ruta para un horario, y la consulta para filtrar fichajes por persona o fechas |
 | Lo que depende de algo externo es «sucio» y va en `infrastructure` | [3:37](https://www.youtube.com/watch?v=HaR-HHDu0BY&t=217s) | Se cumple: `architecture` solo usa Java estándar |
-| Un caso de uso recibe un `Input` y devuelve un `Output` | [4:02](https://www.youtube.com/watch?v=HaR-HHDu0BY&t=242s) | Así irán en `usecases` |
+| Un caso de uso recibe un `Input` y devuelve un `Output` | [4:02](https://www.youtube.com/watch?v=HaR-HHDu0BY&t=242s) | `CreateContractOperation`, en `operations` |
 | El caso de uso recibe el serializador por el constructor | [5:40](https://www.youtube.com/watch?v=HaR-HHDu0BY&t=340s) | El serializador será un puerto |
 
 **Receta para una ruta nueva:** crear el caso de uso, definir en `ports` lo que necesite de fuera, implementarlo en `infrastructure` y añadir una línea en `Main`.

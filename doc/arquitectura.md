@@ -8,7 +8,7 @@ Arquitectura hexagonal: las reglas de horarios y fichajes no conocen HTTP, JSON 
 architecture/        lo esencial, sin librerías externas
   model/             objetos de la realidad (Shift, Timetable)
   domain/            reglas
-  usecases/          casos de uso
+  operations/        casos de uso (CreateContractOperation)
   ports/             interfaces hacia fuera
 infrastructure/      lo que depende de fuera
   persistence/       guardar y leer datos
@@ -18,7 +18,7 @@ Main                 unirá las piezas y definirá las rutas
 
 La regla importante: `infrastructure` depende de `architecture`, nunca al revés.
 
-Por ahora solo hay clases en `architecture/model` de schedule-service. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
+Por ahora solo hay clases en `architecture` de schedule-service: `model`, `operations`, `ports` y la interfaz `Operation`. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
 
 En attendance-service, auth-service y calendar-service, `persistence` y `serialization` están dentro de `infrastructure/adapters`. En los otros tres están directamente en `infrastructure`. Falta elegir una de las dos formas.
 
@@ -33,7 +33,7 @@ En attendance-service, auth-service y calendar-service, `persistence` y `seriali
 | incident-service | Retrasos, ausencias y olvidos de fichaje |
 | calendar-service | Días laborables, festivos y vacaciones |
 
-Se comunicarán solo por HTTP y no compartirán clases, solo el UUID de cada cosa. Por ejemplo, un contrato guardará el UUID del empleado y el de la empresa, no los objetos.
+Se comunicarán solo por HTTP y no compartirán clases, solo el UUID de cada cosa. Por ejemplo, un contrato guarda el UUID del empleado y el de la empresa, no los objetos.
 
 ## Modelo
 
@@ -51,6 +51,27 @@ classDiagram
         duration()
         endsNextDay()
     }
+    class Contract {
+        id
+        employeeId
+        organizationId
+        start
+        end
+        covers(LocalDate) boolean
+    }
+    class ContractStatus {
+        date
+        isActive() boolean
+    }
+    class ContractState {
+        <<enumeration>>
+        Active
+        Suspended
+        Finished
+    }
+    Contract *--> Timetable
+    ContractStatus --> Contract
+    ContractStatus --> ContractState
     Timetable <|.. ContinuousTimetable
     Timetable <|.. SplitTimetable
     Timetable <|.. OnCallTimetable
@@ -72,9 +93,6 @@ Sale del diagrama de los apuntes de clase y aún no está programado. El reparto
 | `User` | Su cuenta en la aplicación | user-service |
 | `Organization` | La empresa | user-service |
 | `Building` | El edificio donde trabaja el empleado | user-service |
-| `Contract` | Une a un empleado con una empresa y contiene su horario | schedule-service |
-| `ContractStatus` | El estado del contrato en una fecha | schedule-service |
-| `ContractState` | Los estados posibles, un `enum` | schedule-service |
 
 ## Rutas
 

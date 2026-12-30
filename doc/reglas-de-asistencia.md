@@ -33,6 +33,17 @@ Los casos están en `TimetableTest` y, los del rotatorio, en `RotatingTimetableT
 
 A tener en cuenta: un turno de noche pertenece al día en que empieza. `shiftsOn` del día siguiente no lo devuelve, aunque el turno siga en marcha.
 
+## Contratos
+
+| Regla | Clase | Estado |
+|---|---|---|
+| Un contrato une a un empleado con una empresa y su horario | `Contract` | Hecho |
+| Vale desde la fecha de inicio hasta la de fin, las dos incluidas | `Contract.covers` | Hecho |
+| Un contrato puede estar activo, suspendido o finalizado en una fecha | `ContractState` y `ContractStatus` | Hecho |
+| Solo está vigente si su estado es activo | `ContractStatus.isActive` | Hecho |
+
+Los casos están en `ContractTest` y `ContractStatusTest`.
+
 ## Fichar
 
 Está decidido, pero todavía no está en el código:

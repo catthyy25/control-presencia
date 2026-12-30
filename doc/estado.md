@@ -6,14 +6,14 @@ Revisado el 30 de diciembre de 2026.
 
 | Servicio | Para qué será | Estado | Tests |
 |---|---|---|---|
-| schedule-service | Contratos, horarios y turnos | En curso: turnos y cuatro tipos de horario | 8 |
+| schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, y crear un contrato | 14 |
 | user-service | Cuentas, empleados y empresas | Solo el esqueleto | 0 |
 | auth-service | Inicio de sesión | Solo el esqueleto | 0 |
 | attendance-service | Fichajes, horas trabajadas e histórico | Solo el esqueleto | 0 |
 | incident-service | Retrasos, ausencias y olvidos de fichaje | Solo el esqueleto | 0 |
 | calendar-service | Días laborables, festivos y vacaciones | Solo el esqueleto | 0 |
 
-Los 8 tests pasan con Java 21. Con Java 27 están comprobados 6; faltan los 2 de `RotatingTimetableTest`. Todavía no hay rutas HTTP, base de datos ni páginas, y ningún servicio se puede arrancar.
+Los 14 tests pasan con Java 21. Con Java 27 están comprobados 6; faltan los de `RotatingTimetableTest`, `ContractTest`, `ContractStatusTest` y `CreateContractOperationTest`. Todavía no hay rutas HTTP, base de datos ni páginas, y ningún servicio se puede arrancar.
 
 «Solo el esqueleto» significa que tiene su `pom.xml`, sus carpetas y un `Main` vacío.
 
@@ -24,7 +24,11 @@ Los 8 tests pasan con Java 21. Con Java 27 están comprobados 6; faltan los 2 de
 - **Turno:** `Shift` guarda la hora de entrada y la de salida, calcula su duración y sabe si termina al día siguiente.
 - **Horario:** `Timetable` es la interfaz que cumplen todos los horarios. Dice qué turnos hay en una fecha.
 - **Tipos de horario:** `ContinuousTimetable` (corrido), `SplitTimetable` (partido), `OnCallTimetable` (guardias) y `RotatingTimetable` (rotatorio).
-- **Tests:** `ShiftTest` y `TimetableTest`, con 3 cada uno, y `RotatingTimetableTest`, con 2.
+- **Contrato:** `Contract` une a un empleado con una empresa y su horario, entre dos fechas. `covers` dice si una fecha está dentro. Siempre necesita fecha de fin: no hay contratos indefinidos.
+- **Estado del contrato:** `ContractStatus` dice en qué `ContractState` está un contrato en una fecha: `Active`, `Suspended` o `Finished`. `isActive` solo mira el estado, no la fecha.
+- **Crear un contrato:** `CreateContractOperation` comprueba que el horario existe, crea el contrato con un UUID nuevo, lo guarda y responde 201. Si el horario no existe, responde 404. Todavía no valida los demás datos.
+- **Puertos:** `ContractStore` guarda contratos y `TimetableStore` busca horarios. Aún no tienen adaptador, solo uno en memoria para los tests.
+- **Tests:** `ShiftTest` y `TimetableTest`, con 3 cada uno, y `RotatingTimetableTest`, `ContractTest`, `ContractStatusTest` y `CreateContractOperationTest`, con 2.
 
 El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia.md).
 
@@ -38,7 +42,8 @@ El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia
 | El código se puede teclear como número de 6 cifras o escanear como QR | Lo elige el empleado al fichar |
 | No hay invitados: para fichar hace falta una cuenta | Sin ella, el sistema no reconoce a la persona como empleada |
 | `architecture` no depende de `infrastructure` ni de librerías externas | Es la arquitectura hexagonal vista en clase |
-| Los casos de uso van en la carpeta `usecases` | Es el nombre de los apuntes. En el ajedrez era `operations` |
+| Los casos de uso se llaman `Operation` y van en la carpeta `operations` | Lo eligió catthyy25: son los nombres del ajedrez. Sustituye a `usecases`, el de los apuntes |
+| Los puertos para guardar reciben el objeto, no un texto | Convertirlo a JSON o SQL queda en `infrastructure`, como en el `EventStore` de `register` |
 | `Timetable` está en `model` y no en `ports` | Es un concepto del dominio. Los `ports` son para lo que se necesita de fuera |
 | Cada tipo de horario es una clase | El guion pide reglas explícitas, no condicionales repartidos por la aplicación |
 | El horario rotatorio es un cuadrante: un `Map` con el turno de cada fecha | Es más fácil de entender que calcular las semanas. A cambio, hay que apuntar cada día que se trabaja |
@@ -57,4 +62,4 @@ Las decisiones que aún hay que tomar están en [pendiente.md](pendiente.md#deci
 | 24 nov | Se crea el proyecto, con los seis servicios y las carpetas de la arquitectura hexagonal |
 | 29 dic | Turnos y horarios corrido, partido y de guardias, con sus tests. Se corrigen los `pom.xml`, los nombres de los paquetes y el `.gitignore` |
 | 29 dic | Se crea esta documentación |
-| 30 dic | Horario rotatorio, con sus tests |
+| 30 dic | Horario rotatorio, contrato, estado del contrato y operación de crear un contrato, con sus tests |
