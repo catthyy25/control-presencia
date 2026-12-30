@@ -4,9 +4,9 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: crear un horario.** `CreateTimetableOperation` está escrita, pero no está en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
+**Siguiente tarea: leer del JSON el horario corrido.** `JsonContinuousTimetableDeserializer` está escrita, pero no está en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto, y dar permiso para añadir Gson.
 
-Después va convertir el JSON en un horario, un tipo cada vez.
+Después van los otros tres horarios y responder 400 si el JSON está mal escrito.
 
 ## Plan hasta la entrega
 
@@ -31,7 +31,7 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 ## 1. schedule-service
 
 - [ ] Excepciones a un horario. El guion las nombra y la rúbrica las cuenta.
-- [ ] Casos de uso y puertos: crear un horario y consultarlo.
+- [ ] Casos de uso y puertos: consultar un horario.
 - [ ] Guardar los datos y crear las rutas HTTP.
 
 ## 2. user-service y auth-service

@@ -24,9 +24,15 @@ public class CreateContractOperation implements Operation {
     @Override
     public Output execute(Input input) {
         Optional<String> error = validator.errorIn(input);
-        if (error.isPresent()) return new Response(400, error.get().getBytes());
+        return error.isPresent() ? new Response(400, error.get().getBytes()) : createFrom(input);
+    }
+
+    private Output createFrom(Input input) {
         if (!timetables.exists(input.get("timetableId"))) return new Response(404, "Timetable not found".getBytes());
-        Contract contract = contractFrom(input);
+        return save(contractFrom(input));
+    }
+
+    private Output save(Contract contract) {
         contracts.save(contract);
         return new Response(201, contract.id().toString().getBytes());
     }
