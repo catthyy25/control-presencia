@@ -9,7 +9,7 @@ Lo que se explica en los vídeos de las katas está en [videos-clase.md](videos-
 | Concepto | En pocas palabras | En el proyecto |
 |---|---|---|
 | Responsabilidad única (SRP) | Una clase, una sola razón para cambiar | `Shift` sabe de horas y cada horario sabe qué días se trabaja. `ContractValidator` comprueba los datos y `CreateContractOperation` crea el contrato |
-| Abierto/cerrado (OCP) | Ampliar sin modificar lo que ya funciona | Un tipo de horario nuevo es una clase nueva. No se tocan `Timetable` ni los otros horarios |
+| Abierto/cerrado (OCP) | Ampliar sin modificar lo que ya funciona | Un tipo de horario nuevo es una clase nueva. No se tocan `Timetable` ni los otros horarios. Para leerlo del JSON se añade su lector al `Map` de `JsonTimetableDeserializer`, sin cambiar esa clase |
 | Sustitución de Liskov (LSP) | Cualquier subtipo vale donde se espera el tipo | En `TimetableTest`, los horarios se usan como `Timetable`. También en `RotatingTimetableTest` |
 | Segregación de interfaces (ISP) | Interfaces pequeñas | `Timetable` tiene un solo método |
 | Inversión de dependencias (DIP) | Depender de interfaces, no de detalles | `CreateContractOperation` recibe `ContractStore` y `TimetableStore` por el constructor. Sus tests usan almacenes en memoria |
@@ -25,7 +25,7 @@ Lo que se explica en los vídeos de las katas está en [videos-clase.md](videos-
 |---|---|---|
 | Factory Method | Crear objetos con un método estático | `Shift.of("08:00", "15:00")` |
 | Command | Cada acción es un objeto | `CreateContractOperation` implementa `Operation` y se lanza con `execute` |
-| Adapter | Aislar una librería detrás de una interfaz propia | `JsonContinuousTimetableDeserializer` esconde Gson detrás de `TimetableDeserializer`. Falta para HTTP, la base de datos y el QR |
+| Adapter | Aislar una librería detrás de una interfaz propia | `JsonContinuousTimetableDeserializer` y `JsonSplitTimetableDeserializer` esconden Gson detrás de `TimetableDeserializer`. Falta para HTTP, la base de datos y el QR |
 
 En los apuntes, Factory Method lleva el constructor privado. `Shift` es un `record` público y no puede tenerlo, así que también se puede crear con `new`.
 
