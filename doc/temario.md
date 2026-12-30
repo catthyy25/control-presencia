@@ -10,7 +10,7 @@ Lo que se explica en los vídeos de las katas está en [videos-clase.md](videos-
 |---|---|---|
 | Responsabilidad única (SRP) | Una clase, una sola razón para cambiar | `Shift` sabe de horas y cada horario sabe qué días se trabaja |
 | Abierto/cerrado (OCP) | Ampliar sin modificar lo que ya funciona | Un tipo de horario nuevo es una clase nueva. No se tocan `Timetable` ni los otros horarios |
-| Sustitución de Liskov (LSP) | Cualquier subtipo vale donde se espera el tipo | En `TimetableTest`, los tres horarios se usan como `Timetable` |
+| Sustitución de Liskov (LSP) | Cualquier subtipo vale donde se espera el tipo | En `TimetableTest`, los horarios se usan como `Timetable`. También en `RotatingTimetableTest` |
 | Segregación de interfaces (ISP) | Interfaces pequeñas | `Timetable` tiene un solo método |
 | Inversión de dependencias (DIP) | Depender de interfaces, no de detalles | Aún no hay casos de uso. Recibirán los `ports` por el constructor |
 | Composición sobre herencia | Tener un objeto en vez de heredar | `SplitTimetable` contiene dos `Shift`. Ningún horario hereda de otro |
@@ -37,7 +37,7 @@ En los apuntes, Factory Method lleva el constructor privado. `Shift` es un `reco
 | Polimorfismo | Quien llama a `shiftsOn` no sabe si el horario es corrido, partido o de guardias. No hay un `if` por tipo |
 | Diseño por contrato | `Timetable` dice qué se puede preguntar y cada clase decide cómo responder |
 | Definición de clases (`static`) | `Shift.of` es de la clase; `shift.duration()` es de cada objeto |
-| Clases inmutables | Todas las del modelo son `record`. Los horarios no copian el `Set` que reciben: si quien lo creó lo cambia después, el horario también cambia |
+| Clases inmutables | Todas las del modelo son `record`. Los horarios no copian el `Set` o el `Map` que reciben: si quien lo creó lo cambia después, el horario también cambia |
 | Streams | Aún no se usan |
 
 ## Normas de código

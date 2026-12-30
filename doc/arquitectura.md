@@ -54,9 +54,11 @@ classDiagram
     Timetable <|.. ContinuousTimetable
     Timetable <|.. SplitTimetable
     Timetable <|.. OnCallTimetable
+    Timetable <|.. RotatingTimetable
     ContinuousTimetable --> Shift
     SplitTimetable --> Shift
     OnCallTimetable --> Shift
+    RotatingTimetable --> Shift
 ```
 
 ### Lo previsto

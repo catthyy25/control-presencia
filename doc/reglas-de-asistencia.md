@@ -27,9 +27,9 @@ Todos cumplen la interfaz `Timetable`, que recibe una fecha y devuelve sus turno
 | Corrido | Un turno en los días de la semana elegidos | Oficina, de lunes a viernes de 08:00 a 15:00 | `ContinuousTimetable` | Hecho |
 | Partido | Un turno de mañana y otro de tarde en los días elegidos | Tienda, de 09:00 a 13:00 y de 17:00 a 21:00 | `SplitTimetable` | Hecho |
 | Guardias | Un turno solo en fechas concretas | Guardia de 24 horas un sábado | `OnCallTimetable` | Hecho |
-| Rotatorio | Cambia de turno cada semana y vuelve a empezar | Mañana, tarde y noche | | Falta |
+| Rotatorio | Un cuadrante con el turno de cada fecha. La rotación está en los datos: la clase no la calcula | Una semana de mañana, otra de tarde y otra de noche | `RotatingTimetable` | Hecho |
 
-Los casos están en `TimetableTest`.
+Los casos están en `TimetableTest` y, los del rotatorio, en `RotatingTimetableTest`.
 
 A tener en cuenta: un turno de noche pertenece al día en que empieza. `shiftsOn` del día siguiente no lo devuelve, aunque el turno siga en marcha.
 
