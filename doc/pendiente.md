@@ -4,9 +4,9 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: validar los datos al crear un contrato.** `ContractValidator` está escrito, pero no está en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
+**Siguiente tarea: crear un horario.** `CreateTimetableOperation` está escrita, pero no está en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
 
-Después va crear un horario.
+Después va convertir el JSON en un horario, un tipo cada vez.
 
 ## Plan hasta la entrega
 
@@ -31,7 +31,6 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 ## 1. schedule-service
 
 - [ ] Excepciones a un horario. El guion las nombra y la rúbrica las cuenta.
-- [ ] Validar los datos al crear un contrato.
 - [ ] Casos de uso y puertos: crear un horario y consultarlo.
 - [ ] Guardar los datos y crear las rutas HTTP.
 

@@ -6,14 +6,14 @@ Revisado el 30 de diciembre de 2026.
 
 | Servicio | Para qué será | Estado | Tests |
 |---|---|---|---|
-| schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, y crear un contrato | 14 |
+| schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, y crear un contrato | 20 |
 | user-service | Cuentas, empleados y empresas | Solo el esqueleto | 0 |
 | auth-service | Inicio de sesión | Solo el esqueleto | 0 |
 | attendance-service | Fichajes, horas trabajadas e histórico | Solo el esqueleto | 0 |
 | incident-service | Retrasos, ausencias y olvidos de fichaje | Solo el esqueleto | 0 |
 | calendar-service | Días laborables, festivos y vacaciones | Solo el esqueleto | 0 |
 
-Los 14 tests pasan con Java 21. Con Java 27 están comprobados 6; faltan los de `RotatingTimetableTest`, `ContractTest`, `ContractStatusTest` y `CreateContractOperationTest`. Todavía no hay rutas HTTP, base de datos ni páginas, y ningún servicio se puede arrancar.
+Los 20 tests pasan con Java 21. Con Java 27 están comprobados 6; faltan los de `RotatingTimetableTest`, `ContractTest`, `ContractStatusTest`, `CreateContractOperationTest` y `ContractValidatorTest`. Todavía no hay rutas HTTP, base de datos ni páginas, y ningún servicio se puede arrancar.
 
 «Solo el esqueleto» significa que tiene su `pom.xml`, sus carpetas y un `Main` vacío.
 
@@ -26,9 +26,10 @@ Los 14 tests pasan con Java 21. Con Java 27 están comprobados 6; faltan los de 
 - **Tipos de horario:** `ContinuousTimetable` (corrido), `SplitTimetable` (partido), `OnCallTimetable` (guardias) y `RotatingTimetable` (rotatorio).
 - **Contrato:** `Contract` une a un empleado con una empresa y su horario, entre dos fechas. `covers` dice si una fecha está dentro. Siempre necesita fecha de fin: no hay contratos indefinidos.
 - **Estado del contrato:** `ContractStatus` dice en qué `ContractState` está un contrato en una fecha: `Active`, `Suspended` o `Finished`. `isActive` solo mira el estado, no la fecha.
-- **Crear un contrato:** `CreateContractOperation` comprueba que el horario existe, crea el contrato con un UUID nuevo, lo guarda y responde 201. Si el horario no existe, responde 404. Todavía no valida los demás datos.
+- **Crear un contrato:** `CreateContractOperation` comprueba que el horario existe, crea el contrato con un UUID nuevo, lo guarda y responde 201. Si el horario no existe, responde 404.
+- **Validación:** `ContractValidator` comprueba los datos antes de crear el contrato. Si algo falla, la respuesta es 400 con el motivo. No comprueba que el empleado y la empresa existan, porque eso depende de user-service.
 - **Puertos:** `ContractStore` guarda contratos y `TimetableStore` busca horarios. Aún no tienen adaptador, solo uno en memoria para los tests.
-- **Tests:** `ShiftTest` y `TimetableTest`, con 3 cada uno, y `RotatingTimetableTest`, `ContractTest`, `ContractStatusTest` y `CreateContractOperationTest`, con 2.
+- **Tests:** `ShiftTest` y `TimetableTest`, con 3 cada uno, y `RotatingTimetableTest`, `ContractTest` y `ContractStatusTest`, con 2. `CreateContractOperationTest` tiene 3 y `ContractValidatorTest`, 5.
 
 El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia.md).
 
@@ -62,4 +63,4 @@ Las decisiones que aún hay que tomar están en [pendiente.md](pendiente.md#deci
 | 24 nov | Se crea el proyecto, con los seis servicios y las carpetas de la arquitectura hexagonal |
 | 29 dic | Turnos y horarios corrido, partido y de guardias, con sus tests. Se corrigen los `pom.xml`, los nombres de los paquetes y el `.gitignore` |
 | 29 dic | Se crea esta documentación |
-| 30 dic | Horario rotatorio, contrato, estado del contrato y operación de crear un contrato, con sus tests |
+| 30 dic | Horario rotatorio, contrato, estado del contrato y operación de crear un contrato con su validación, con sus tests |

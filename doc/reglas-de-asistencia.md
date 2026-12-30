@@ -42,7 +42,16 @@ A tener en cuenta: un turno de noche pertenece al día en que empieza. `shiftsOn
 | Un contrato puede estar activo, suspendido o finalizado en una fecha | `ContractState` y `ContractStatus` | Hecho |
 | Solo está vigente si su estado es activo | `ContractStatus.isActive` | Hecho |
 
-Los casos están en `ContractTest` y `ContractStatusTest`.
+Al crear un contrato, `ContractValidator` responde con el primer error que encuentra:
+
+| Error | Mensaje |
+|---|---|
+| Falta un dato o está en blanco | `Required fields are missing` |
+| El identificador del empleado o de la empresa no es un UUID | `Invalid id` |
+| Una fecha no existe o no tiene el formato año-mes-día | `Invalid date` |
+| El fin es anterior al inicio | `End date is before start date` |
+
+Los casos están en `ContractTest`, `ContractStatusTest` y `ContractValidatorTest`.
 
 ## Fichar
 

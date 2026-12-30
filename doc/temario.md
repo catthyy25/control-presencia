@@ -8,7 +8,7 @@ Lo que se explica en los vídeos de las katas está en [videos-clase.md](videos-
 
 | Concepto | En pocas palabras | En el proyecto |
 |---|---|---|
-| Responsabilidad única (SRP) | Una clase, una sola razón para cambiar | `Shift` sabe de horas y cada horario sabe qué días se trabaja |
+| Responsabilidad única (SRP) | Una clase, una sola razón para cambiar | `Shift` sabe de horas y cada horario sabe qué días se trabaja. `ContractValidator` comprueba los datos y `CreateContractOperation` crea el contrato |
 | Abierto/cerrado (OCP) | Ampliar sin modificar lo que ya funciona | Un tipo de horario nuevo es una clase nueva. No se tocan `Timetable` ni los otros horarios |
 | Sustitución de Liskov (LSP) | Cualquier subtipo vale donde se espera el tipo | En `TimetableTest`, los horarios se usan como `Timetable`. También en `RotatingTimetableTest` |
 | Segregación de interfaces (ISP) | Interfaces pequeñas | `Timetable` tiene un solo método |
@@ -38,7 +38,7 @@ En los apuntes, Factory Method lleva el constructor privado. `Shift` es un `reco
 | Diseño por contrato | `Timetable` dice qué se puede preguntar y cada clase decide cómo responder |
 | Definición de clases (`static`) | `Shift.of` es de la clase; `shift.duration()` es de cada objeto |
 | Clases inmutables | Todas las del modelo son `record`. Los horarios no copian el `Set` o el `Map` que reciben: si quien lo creó lo cambia después, el horario también cambia |
-| Streams | Aún no se usan |
+| Streams | `ContractValidator` busca campos vacíos con `map` y `anyMatch` |
 
 ## Normas de código
 

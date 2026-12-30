@@ -18,7 +18,7 @@ Main                 unirá las piezas y definirá las rutas
 
 La regla importante: `infrastructure` depende de `architecture`, nunca al revés.
 
-Por ahora solo hay clases en `architecture` de schedule-service: `model`, `operations`, `ports` y la interfaz `Operation`. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
+Por ahora solo hay clases en `architecture` de schedule-service: `model`, `domain`, `operations`, `ports` y la interfaz `Operation`. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
 
 En attendance-service, auth-service y calendar-service, `persistence` y `serialization` están dentro de `infrastructure/adapters`. En los otros tres están directamente en `infrastructure`. Falta elegir una de las dos formas.
 

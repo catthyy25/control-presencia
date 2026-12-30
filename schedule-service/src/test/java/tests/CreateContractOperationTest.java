@@ -3,6 +3,7 @@ package tests;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import software.ulpgc.scheduleservice.architecture.Operation;
+import software.ulpgc.scheduleservice.architecture.domain.ContractValidator;
 import software.ulpgc.scheduleservice.architecture.model.Contract;
 import software.ulpgc.scheduleservice.architecture.model.Shift;
 import software.ulpgc.scheduleservice.architecture.model.Timetable;
@@ -24,7 +25,7 @@ public class CreateContractOperationTest {
             new OnCallTimetable(Shift.of("08:00", "08:00"), Set.of(LocalDate.of(2027, 1, 9)));
     private final List<Contract> saved = new ArrayList<>();
     private final Operation operation =
-            new CreateContractOperation(saved::add, new InMemoryTimetableStore(Map.of("office", TIMETABLE)));
+            new CreateContractOperation(saved::add, new InMemoryTimetableStore(Map.of("office", TIMETABLE)), new ContractValidator());
 
     @Test
     @DisplayName("Returns 201 and saves the contract")
@@ -41,6 +42,13 @@ public class CreateContractOperationTest {
     @DisplayName("Returns 404 and saves nothing if the timetable does not exist")
     void shouldRejectUnknownTimetable() {
         assertThat(operation.execute(inputWith("unknown")).status()).isEqualTo(404);
+        assertThat(saved).isEmpty();
+    }
+
+    @Test
+    @DisplayName("Returns 400 and saves nothing if the data is invalid")
+    void shouldRejectInvalidData() {
+        assertThat(operation.execute(key -> null).status()).isEqualTo(400);
         assertThat(saved).isEmpty();
     }
 

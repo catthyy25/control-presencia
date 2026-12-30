@@ -1,24 +1,30 @@
 package software.ulpgc.scheduleservice.architecture.operations;
 
 import software.ulpgc.scheduleservice.architecture.Operation;
+import software.ulpgc.scheduleservice.architecture.domain.ContractValidator;
 import software.ulpgc.scheduleservice.architecture.model.Contract;
 import software.ulpgc.scheduleservice.architecture.ports.ContractStore;
 import software.ulpgc.scheduleservice.architecture.ports.TimetableStore;
 
 import java.time.LocalDate;
+import java.util.Optional;
 import java.util.UUID;
 
 public class CreateContractOperation implements Operation {
     private final ContractStore contracts;
     private final TimetableStore timetables;
+    private final ContractValidator validator;
 
-    public CreateContractOperation(ContractStore contracts, TimetableStore timetables) {
+    public CreateContractOperation(ContractStore contracts, TimetableStore timetables, ContractValidator validator) {
         this.contracts = contracts;
         this.timetables = timetables;
+        this.validator = validator;
     }
 
     @Override
     public Output execute(Input input) {
+        Optional<String> error = validator.errorIn(input);
+        if (error.isPresent()) return new Response(400, error.get().getBytes());
         if (!timetables.exists(input.get("timetableId"))) return new Response(404, "Timetable not found".getBytes());
         Contract contract = contractFrom(input);
         contracts.save(contract);
