@@ -94,6 +94,10 @@ El guion pide tres, separadas:
 - [ ] Consultar: registros por persona, día, periodo o incidencia.
 - [ ] Definir horarios: corrido, partido y turnos o guardias.
 
+Además, junto a las páginas:
+
+- [ ] NGINX: servir las tres páginas y repartir las peticiones a cada servicio, para que todo tenga una sola entrada. Como `frontend/nginx.conf` y `docker-compose.yaml` en el ajedrez. El guion no lo pide: se usa por comodidad y porque se vio en la [kata 5](videos-clase.md#kata-5-nginx-consul-y-docker).
+
 ## 6. Entrega
 
 - [ ] Datos de prueba con los tres casos del guion: oficina, tienda o restaurante, y hospital. Sin datos de personas reales.
