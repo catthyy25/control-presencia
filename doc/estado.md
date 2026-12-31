@@ -6,14 +6,14 @@ Revisado el 30 de diciembre de 2026.
 
 | Servicio | Para qué será | Estado | Tests |
 |---|---|---|---|
-| schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, crear un contrato o un horario, y leer del JSON los cuatro tipos | 31 |
+| schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, crear un contrato o un horario, leer del JSON los cuatro tipos y consultar los turnos de un día | 35 |
 | user-service | Cuentas, empleados y empresas | Solo el esqueleto | 0 |
 | auth-service | Inicio de sesión | Solo el esqueleto | 0 |
 | attendance-service | Fichajes, horas trabajadas e histórico | Solo el esqueleto | 0 |
 | incident-service | Retrasos, ausencias y olvidos de fichaje | Solo el esqueleto | 0 |
 | calendar-service | Días laborables, festivos y vacaciones | Solo el esqueleto | 0 |
 
-Los 31 tests pasan con Java 27. Todavía no hay rutas HTTP, base de datos ni páginas, y ningún servicio se puede arrancar.
+Los 35 tests pasan con Java 27. Todavía no hay rutas HTTP, base de datos ni páginas, y ningún servicio se puede arrancar.
 
 «Solo el esqueleto» significa que tiene su `pom.xml`, sus carpetas y un `Main` vacío.
 
@@ -29,10 +29,11 @@ Los 31 tests pasan con Java 27. Todavía no hay rutas HTTP, base de datos ni pá
 - **Crear un contrato:** `CreateContractOperation` comprueba que el horario existe, crea el contrato con un UUID nuevo, lo guarda y responde 201. Si el horario no existe, responde 404.
 - **Validación:** `ContractValidator` comprueba los datos antes de crear el contrato. Si algo falla, la respuesta es 400 con el motivo. No comprueba que el empleado y la empresa existan, porque eso depende de user-service.
 - **Crear un horario:** `CreateTimetableOperation` convierte en un horario el texto que llega, lo guarda con un UUID nuevo y responde 201. Si el texto no se puede leer, responde 400 con «Invalid timetable».
+- **Consultar los turnos de un día:** `RetrieveShiftsOperation` recibe un horario y una fecha y responde 200 con un turno por línea, como `09:00-13:00`. Si ese día no se trabaja, el resultado está vacío. Si el horario no existe, responde 404, y si la fecha está mal o falta, 400.
 - **Leer del JSON:** hay un lector por tipo de horario: `JsonContinuousTimetableDeserializer`, `JsonSplitTimetableDeserializer`, `JsonOnCallTimetableDeserializer` y `JsonRotatingTimetableDeserializer`. Primero rellenan su DTO con Gson 2.15.0 y con eso crean el horario. Los días y las fechas llegan como texto y el lector los convierte, así que un día que no existe o que falta `days` da 400. Una lista de días vacía sí se acepta.
 - **Elegir el tipo:** `JsonTimetableDeserializer` mira el campo `type` del JSON (`Continuous`, `Split`, `OnCall` o `Rotating`) y usa el lector que le corresponde en un `Map`. Si el JSON está mal escrito, el tipo no existe o el rotatorio repite una fecha, lanza `IllegalArgumentException`. Así `architecture` no conoce los errores de Gson.
 - **Puertos:** `ContractStore` guarda contratos, `TimetableStore` guarda y busca horarios, y `TimetableDeserializer` convierte un texto en un horario. Los dos almacenes aún no tienen adaptador. En los tests se usan sustitutos en memoria.
-- **Tests:** `ShiftTest` y `TimetableTest`, con 3 cada uno, y `RotatingTimetableTest`, `ContractTest` y `ContractStatusTest`, con 2. `JsonTimetableDeserializerTest`, `JsonDatedTimetableDeserializerTest` e `InvalidDaysTest` también tienen 2. `CreateContractOperationTest` e `InvalidTimetableTest` tienen 3 y `ContractValidatorTest`, 5, y `CreateTimetableOperationTest` y `JsonContinuousTimetableDeserializerTest`, 1 cada uno.
+- **Tests:** `ShiftTest` y `TimetableTest`, con 3 cada uno, y `RotatingTimetableTest`, `ContractTest` y `ContractStatusTest`, con 2. `JsonTimetableDeserializerTest`, `JsonDatedTimetableDeserializerTest` e `InvalidDaysTest` también tienen 2. `RetrieveShiftsOperationTest` tiene 4. `CreateContractOperationTest` e `InvalidTimetableTest` tienen 3 y `ContractValidatorTest`, 5, y `CreateTimetableOperationTest` y `JsonContinuousTimetableDeserializerTest`, 1 cada uno.
 
 El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia.md).
 
@@ -42,8 +43,9 @@ El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia
 |---|---|
 | La aplicación es general, no solo para hospitales | Lo pidió catthyy25. Sustituye a los primeros apuntes, que hablaban de hospitales |
 | Un usuario puede ser propietario: crea su empresa, le pone nombre, define los horarios y añade a sus empleados | Lo pidió catthyy25. Sustituye al «responsable» de los primeros apuntes |
-| Se ficha con un código nuevo cada vez, de un solo uso y válido un minuto | Lo pidió catthyy25. Una foto de un código antiguo no sirve para fichar |
-| El código se puede teclear como número de 6 cifras o escanear como QR | Lo elige el empleado al fichar |
+| El código para fichar sale en la tablet de la empresa y cambia cada minuto | Lo pidió catthyy25. Demuestra que el empleado está allí. Sustituye al código que salía en el móvil del empleado y se enseñaba en la empresa |
+| Cada empleado puede usar un mismo código una sola vez | El código lo comparten todos los que fichan en ese minuto. Así nadie ficha dos veces sin querer |
+| El empleado escanea el QR con su móvil o escribe en él el número de 6 cifras | Una cosa o la otra, la que elija. El móvil ya sabe leer QR, así que la tablet no necesita usar su cámara |
 | No hay invitados: para fichar hace falta una cuenta | Sin ella, el sistema no reconoce a la persona como empleada |
 | `architecture` no depende de `infrastructure` ni de librerías externas | Es la arquitectura hexagonal vista en clase |
 | Los casos de uso se llaman `Operation` y van en la carpeta `operations` | Lo eligió catthyy25: son los nombres del ajedrez. Sustituye a `usecases`, el de los apuntes |
@@ -67,4 +69,4 @@ Las decisiones que aún hay que tomar están en [pendiente.md](pendiente.md#deci
 | 29 dic | Turnos y horarios corrido, partido y de guardias, con sus tests. Se corrigen los `pom.xml`, los nombres de los paquetes y el `.gitignore` |
 | 29 dic | Se crea esta documentación |
 | 30 dic | Horario rotatorio, contrato, estado del contrato y operaciones de crear un contrato, con su validación, y crear un horario, y lectura del horario corrido desde JSON, con sus tests |
-| 31 dic | Lectura del horario partido, las guardias y el rotatorio desde JSON y elección del tipo de horario. Respuesta 400 si el horario no se puede leer. Todo con sus tests |
+| 31 dic | Lectura del horario partido, las guardias y el rotatorio desde JSON y elección del tipo de horario. Respuesta 400 si el horario no se puede leer. Consulta de los turnos de un día. Todo con sus tests |

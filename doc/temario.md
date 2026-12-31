@@ -34,7 +34,7 @@ En los apuntes, Factory Method lleva el constructor privado. `Shift` es un `reco
 | Tema | En el proyecto |
 |---|---|
 | Fundamentos de la OO | `Timetable` es la abstracción «horario» y cada tipo la concreta |
-| Polimorfismo | Quien llama a `shiftsOn` no sabe si el horario es corrido, partido o de guardias. No hay un `if` por tipo. `CreateTimetableOperation` tampoco sabe qué horario guarda |
+| Polimorfismo | Quien llama a `shiftsOn` no sabe si el horario es corrido, partido o de guardias. No hay un `if` por tipo. `CreateTimetableOperation` tampoco sabe qué horario guarda, ni `RetrieveShiftsOperation` cuál consulta |
 | Diseño por contrato | `Timetable` dice qué se puede preguntar y cada clase decide cómo responder |
 | Definición de clases (`static`) | `Shift.of` es de la clase; `shift.duration()` es de cada objeto |
 | Clases inmutables | Todas las del modelo son `record`. Los horarios no copian el `Set` o el `Map` que reciben: si quien lo creó lo cambia después, el horario también cambia |

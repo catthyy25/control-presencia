@@ -4,9 +4,9 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: consultar los turnos de un horario en una fecha.** `RetrieveShiftsOperation` está escrita, pero no está en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
+**Siguiente tarea: crear las rutas HTTP de los horarios y arrancar schedule-service.** `Main` y `JavalinContextInput` están escritas, pero no están en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto, y dar permiso para añadir Javalin.
 
-Después van guardar los datos en la base de datos y las rutas HTTP.
+Después va guardar los datos en la base de datos. Hasta entonces, los horarios se perderían al parar el servicio.
 
 ## Plan hasta la entrega
 
@@ -30,7 +30,6 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 ## 1. schedule-service
 
 - [ ] Excepciones a un horario. El guion las nombra y la rúbrica las cuenta.
-- [ ] Casos de uso y puertos: consultar un horario.
 - [ ] Guardar los datos y crear las rutas HTTP.
 
 ## 2. user-service y auth-service
@@ -42,8 +41,9 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 
 ## 3. attendance-service
 
-- [ ] Generar el código al pulsar «Fichar»: 6 cifras o QR, a elección del empleado, válido un minuto y un solo uso.
-- [ ] Puesto de fichaje de la empresa, donde se teclea el número o se escanea el QR.
+- [ ] Generar el código de cada empresa: 6 cifras, también como QR, válido un minuto.
+- [ ] Pantalla para la tablet de la empresa, que muestra el código y el QR y los cambia cada minuto.
+- [ ] Fichar desde el móvil, con la sesión iniciada: el empleado escanea el QR o escribe el número. Se comprueba que el código es de su empresa, que no ha caducado y que esa persona no lo ha usado ya.
 - [ ] Fichar la entrada y la salida. De cada fichaje se guardan fecha, hora, persona, tipo y origen.
 - [ ] Estado actual, histórico y horas trabajadas.
 - [ ] Guardar también las modificaciones, para saber qué se cambió. La rúbrica pide trazabilidad.
@@ -88,7 +88,7 @@ El guion pide tres, separadas:
 
 - **¿Qué servicio crea y comprueba el código de fichar?** En los apuntes lo comprueba auth-service. En el diseño propuesto después, lo genera attendance-service.
 - **¿Dónde se guardan los datos?** Se ha propuesto MySQL, como en el ajedrez.
-- **¿Cuál es la idea propia?** Es obligatoria. Se ha propuesto fichar con QR o código, junto con la empresa configurable.
+- **¿Cuál es la idea propia?** Es obligatoria. Se ha propuesto fichar con un código o QR que cambia cada minuto y solo se ve en la empresa, para demostrar que el empleado está allí. Va junto con la empresa configurable.
 - **¿Qué margen hay antes de contar un retraso?** El guion no lo dice.
 
 ## README de la raíz
@@ -103,6 +103,10 @@ Vale un 15 % de la nota. El guion pide que tenga:
 - idea propia y por qué encaja;
 - capturas de fichar, consultar y definir horarios;
 - pruebas realizadas y límites conocidos.
+
+Texto para los límites conocidos:
+
+> **Límite conocido:** un compañero presente en la empresa podría enviar el código a otra persona, que tendría menos de un minuto para usarlo. Para reducirlo, el código caduca y el responsable puede ver quién está presente. Una mejora futura sería exigir la conexión a la wifi de la empresa.
 
 ## Cómo se evalúa
 

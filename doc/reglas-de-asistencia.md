@@ -57,14 +57,16 @@ Los casos están en `ContractTest`, `ContractStatusTest` y `ContractValidatorTes
 
 Está decidido, pero todavía no está en el código:
 
-1. El empleado entra en su cuenta y pulsa «Fichar».
-2. Recibe un código de 6 cifras, que también se ve como QR.
-3. En el puesto de fichaje de la empresa, teclea el número o escanea el QR.
+1. La tablet de la empresa muestra un código de 6 cifras y su QR, que cambian cada minuto.
+2. El empleado entra en su cuenta con su móvil.
+3. Con el móvil, escanea el QR o escribe el número. Una cosa o la otra.
 4. Queda registrada la entrada o la salida.
 
 | Regla | Estado |
 |---|---|
-| El código es nuevo cada vez, vale un minuto y se usa una sola vez | Falta |
+| El código cambia cada minuto y después ya no vale | Falta |
+| El código solo sirve para la empresa que lo muestra | Falta |
+| Cada empleado puede usar un mismo código una sola vez | Falta |
 | Hace falta tener cuenta; no hay invitados | Falta |
 | Solo se puede fichar con un contrato vigente | Falta |
 
