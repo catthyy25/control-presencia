@@ -18,7 +18,7 @@ Main                 une las piezas y define las rutas
 
 La regla importante: `infrastructure` depende de `architecture`, nunca al revés.
 
-Por ahora solo hay clases en schedule-service. En `architecture` están `model`, `domain`, `operations`, `ports` y la interfaz `Operation`. En `infrastructure/adapters` están `deserialization`, que convierte JSON en objetos con Gson, `dtos`, los datos tal como llegan en el JSON, y `persistence`, que guarda los horarios en MySQL. `JavalinContextInput` lee los datos de cada petición. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
+Por ahora solo hay clases en schedule-service. En `architecture` están `model`, `domain`, `operations`, `ports` y la interfaz `Operation`. En `infrastructure/adapters` están `deserialization`, que convierte JSON en objetos con Gson, `dtos`, los datos tal como llegan en el JSON, `serialization`, que convierte objetos en JSON, y `persistence`, que guarda los horarios y los contratos en MySQL. `JavalinContextInput` lee los datos de cada petición. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
 
 En attendance-service, auth-service y calendar-service, `persistence` y `serialization` están dentro de `infrastructure/adapters`. En los otros tres están directamente en `infrastructure`. Falta elegir una de las dos formas.
 
@@ -66,6 +66,7 @@ classDiagram
         id
         employeeId
         organizationId
+        timetableId
         start
         end
         covers(LocalDate) boolean
@@ -80,7 +81,7 @@ classDiagram
         Suspended
         Finished
     }
-    Contract *--> Timetable
+    Contract ..> Timetable : timetableId
     ContractStatus --> Contract
     ContractStatus --> ContractState
     Timetable <|.. ContinuousTimetable
@@ -115,8 +116,15 @@ schedule-service, en el puerto 8080:
 |---|---|---|
 | `POST /timetables` | Crea un horario con el JSON que llega y devuelve su UUID | 201. 400 si el horario no es válido |
 | `GET /timetables/{id}/shifts?date=2027-01-04` | Devuelve los turnos de ese día, uno por línea (`09:00-13:00`). Vacío si no se trabaja | 200. 404 si el horario no existe. 400 si la fecha está mal o falta |
+| `POST /contracts` | Crea un contrato y devuelve su UUID | 201. 404 si el horario no existe. 400 si falta un dato, no es válido o el JSON está mal escrito |
 
-El JSON cambia según el tipo de horario:
+Un contrato se crea con este JSON:
+
+```json
+{"employeeId": "11111111-1111-1111-1111-111111111111", "organizationId": "22222222-2222-2222-2222-222222222222", "start": "2027-01-04", "end": "2027-06-30", "timetableId": "<id del horario>"}
+```
+
+El JSON de un horario cambia según el tipo de horario:
 
 ```json
 {"type": "Continuous", "start": "08:00", "end": "15:00", "days": ["MONDAY"]}

@@ -2,16 +2,24 @@ package software.ulpgc.scheduleservice.infrastructure.adapters;
 
 import io.javalin.http.Context;
 import software.ulpgc.scheduleservice.architecture.Operation;
+import software.ulpgc.scheduleservice.infrastructure.adapters.deserialization.JsonBodyReader;
+
+import java.util.Map;
 
 public class JavalinContextInput implements Operation.Input {
+    private final Map<String, String> pathParams;
+    private final Map<String, String> body;
     private final Context context;
 
     public JavalinContextInput(Context context) {
+        this.pathParams = context.pathParamMap();
+        this.body = new JsonBodyReader().read(context.body());
         this.context = context;
     }
 
     @Override
     public String get(String key) {
-        return context.pathParamMap().containsKey(key) ? context.pathParam(key) : context.queryParam(key);
+        if (pathParams.containsKey(key)) return pathParams.get(key);
+        return body.containsKey(key) ? body.get(key) : context.queryParam(key);
     }
 }

@@ -4,14 +4,9 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: crear contratos desde una ruta y guardarlos en MySQL.** Está preparado y enseñado, a la espera del visto bueno de catthyy25, y **no está en el proyecto**. El código está guardado en los archivos del proyecto de Claude, en `control-presencia-revision/paso-18`. Pasan sus 35 tests con Java 27 y se probó con MySQL 8.4. Lo que cambia:
+**Siguiente tarea: user-service.** Cuentas, empresas y empleados. Aún no hay nada escrito.
 
-- `POST /contracts` responde 201 con el id, 404 si el horario no existe y 400 si los datos no son válidos.
-- `Contract` guarda `timetableId` en vez del `Timetable` entero.
-- `ContractStore` guarda el JSON, como `TimetableStore`. Se añaden `ContractSerializer`, `ContractDto`, `JsonContractSerializer` y `SqlContractStore`.
-- `JsonBodyReader` y `JavalinContextInput` pasan a ser los de match-service del ajedrez.
-
-**Orden después del contrato:**
+**Orden:**
 
 1. user-service y auth-service: cuentas, empresas, empleados e inicio de sesión.
 2. attendance-service: el código y el QR en la tablet, que duran un minuto y cada empleado usa una vez.
@@ -53,8 +48,6 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 ## 1. schedule-service
 
 - [ ] Excepciones a un horario. El guion las nombra y la rúbrica las cuenta.
-- [ ] Guardar los contratos en la base de datos.
-- [ ] Ruta para crear un contrato.
 
 ## 2. user-service y auth-service
 

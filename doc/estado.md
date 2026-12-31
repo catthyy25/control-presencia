@@ -6,14 +6,14 @@ Revisado el 30 de diciembre de 2026.
 
 | Servicio | Para qué será | Estado | Tests |
 |---|---|---|---|
-| schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, crear un contrato o un horario, leer del JSON los cuatro tipos, consultar los turnos de un día, dos rutas HTTP y horarios guardados en MySQL | 35 |
+| schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, crear un contrato o un horario, leer del JSON los cuatro tipos, consultar los turnos de un día, tres rutas HTTP, y horarios y contratos guardados en MySQL | 35 |
 | user-service | Cuentas, empleados y empresas | Solo el esqueleto | 0 |
 | auth-service | Inicio de sesión | Solo el esqueleto | 0 |
 | attendance-service | Fichajes, horas trabajadas e histórico | Solo el esqueleto | 0 |
 | incident-service | Retrasos, ausencias y olvidos de fichaje | Solo el esqueleto | 0 |
 | calendar-service | Días laborables, festivos y vacaciones | Solo el esqueleto | 0 |
 
-Los 35 tests pasan con Java 27. schedule-service se puede arrancar y tiene dos rutas. Los horarios se guardan en MySQL, y siguen ahí al reiniciar el servicio. Todavía no hay páginas.
+Los 35 tests pasan con Java 27. schedule-service se puede arrancar y tiene tres rutas. Los horarios y los contratos se guardan en MySQL, y siguen ahí al reiniciar el servicio. Todavía no hay páginas.
 
 «Solo el esqueleto» significa que tiene su `pom.xml`, sus carpetas y un `Main` vacío.
 
@@ -24,17 +24,17 @@ Los 35 tests pasan con Java 27. schedule-service se puede arrancar y tiene dos r
 - **Turno:** `Shift` guarda la hora de entrada y la de salida, calcula su duración y sabe si termina al día siguiente.
 - **Horario:** `Timetable` es la interfaz que cumplen todos los horarios. Dice qué turnos hay en una fecha.
 - **Tipos de horario:** `ContinuousTimetable` (corrido), `SplitTimetable` (partido), `OnCallTimetable` (guardias) y `RotatingTimetable` (rotatorio).
-- **Contrato:** `Contract` une a un empleado con una empresa y su horario, entre dos fechas. `covers` dice si una fecha está dentro. Siempre necesita fecha de fin: no hay contratos indefinidos.
+- **Contrato:** `Contract` une a un empleado con una empresa y su horario, entre dos fechas. Guarda el id del horario, no el horario entero. `covers` dice si una fecha está dentro. Siempre necesita fecha de fin: no hay contratos indefinidos.
 - **Estado del contrato:** `ContractStatus` dice en qué `ContractState` está un contrato en una fecha: `Active`, `Suspended` o `Finished`. `isActive` solo mira el estado, no la fecha.
-- **Crear un contrato:** `CreateContractOperation` comprueba que el horario existe, crea el contrato con un UUID nuevo, lo guarda y responde 201. Si el horario no existe, responde 404.
+- **Crear un contrato:** `CreateContractOperation` comprueba que el horario existe, crea el contrato con un UUID nuevo, lo guarda como JSON y responde 201 con el id. Si el horario no existe, responde 404. `JsonContractSerializer` lo convierte a JSON a través de `ContractDto`.
 - **Validación:** `ContractValidator` comprueba los datos antes de crear el contrato. Si algo falla, la respuesta es 400 con el motivo. No comprueba que el empleado y la empresa existan, porque eso depende de user-service.
 - **Crear un horario:** `CreateTimetableOperation` convierte en un horario el texto que llega, lo guarda con un UUID nuevo y responde 201. Si el texto no se puede leer, responde 400 con «Invalid timetable».
 - **Consultar los turnos de un día:** `RetrieveShiftsOperation` recibe un horario y una fecha y responde 200 con un turno por línea, como `09:00-13:00`. Si ese día no se trabaja, el resultado está vacío. Si el horario no existe, responde 404, y si la fecha está mal o falta, 400.
 - **Leer del JSON:** hay un lector por tipo de horario: `JsonContinuousTimetableDeserializer`, `JsonSplitTimetableDeserializer`, `JsonOnCallTimetableDeserializer` y `JsonRotatingTimetableDeserializer`. Primero rellenan su DTO con Gson 2.15.0 y con eso crean el horario. Los días y las fechas llegan como texto y el lector los convierte, así que un día que no existe o que falta `days` da 400. Una lista de días vacía sí se acepta.
 - **Elegir el tipo:** `JsonTimetableDeserializer` mira el campo `type` del JSON (`Continuous`, `Split`, `OnCall` o `Rotating`) y usa el lector que le corresponde en un `Map`. Si el JSON está mal escrito, el tipo no existe o el rotatorio repite una fecha, lanza `IllegalArgumentException`. Así `architecture` no conoce los errores de Gson.
-- **Rutas HTTP:** `Main` arranca Javalin 7.2.4 en el puerto 8080, con una ruta para crear un horario y otra para consultar los turnos de un día. Están en [arquitectura.md](arquitectura.md#rutas).
-- **Puertos:** `ContractStore` guarda contratos, `TimetableStore` guarda y busca horarios, y `TimetableDeserializer` convierte un texto en un horario. `SqlTimetableStore` guarda los horarios en MySQL. `ContractStore` aún no tiene adaptador. Los tests usan `InMemoryTimetableStore`, así que no necesitan MySQL.
-- **Base de datos:** la tabla `timetables` tiene el `id` y el JSON del horario. `SqlRunner` ejecuta las sentencias y `MySqlDialect` las escribe para MySQL, con la misma forma que en register-service del ajedrez. No tiene tests automáticos: se probó a mano con MySQL 8.4, también en el equipo de catthyy25 el 31 de diciembre: el horario sigue ahí al reiniciar el servicio. Si MySQL se reinicia, hay que reiniciar también el servicio.
+- **Rutas HTTP:** `Main` arranca Javalin 7.2.4 en el puerto 8080, con rutas para crear un horario, consultar los turnos de un día y crear un contrato. `JsonBodyReader` lee los campos del JSON que llega. Están en [arquitectura.md](arquitectura.md#rutas).
+- **Puertos:** `ContractStore` guarda contratos, `TimetableStore` guarda y busca horarios, y `TimetableDeserializer` convierte un texto en un horario. `ContractSerializer` convierte un contrato en texto. `SqlTimetableStore` y `SqlContractStore` guardan en MySQL. Los tests usan `InMemoryTimetableStore`, así que no necesitan MySQL.
+- **Base de datos:** las tablas `timetables` y `contracts` tienen el `id` y el JSON de cada horario o contrato. `SqlRunner` ejecuta las sentencias y `MySqlDialect` las escribe para MySQL, con la misma forma que en register-service del ajedrez. No tiene tests automáticos: se probó a mano con MySQL 8.4. Los horarios se probaron también en el equipo de catthyy25 el 31 de diciembre: el horario sigue ahí al reiniciar el servicio. Si MySQL se reinicia, hay que reiniciar también el servicio.
 - **Tests:** `ShiftTest` y `TimetableTest`, con 3 cada uno, y `RotatingTimetableTest`, `ContractTest` y `ContractStatusTest`, con 2. `JsonTimetableDeserializerTest`, `JsonDatedTimetableDeserializerTest` e `InvalidDaysTest` también tienen 2. `RetrieveShiftsOperationTest` tiene 4. `CreateContractOperationTest` e `InvalidTimetableTest` tienen 3 y `ContractValidatorTest`, 5, y `CreateTimetableOperationTest` y `JsonContinuousTimetableDeserializerTest`, 1 cada uno.
 
 El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia.md).
@@ -51,7 +51,8 @@ El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia
 | No hay invitados: para fichar hace falta una cuenta | Sin ella, el sistema no reconoce a la persona como empleada |
 | `architecture` no depende de `infrastructure` ni de librerías externas | Es la arquitectura hexagonal vista en clase |
 | Los casos de uso se llaman `Operation` y van en la carpeta `operations` | Lo eligió catthyy25: son los nombres del ajedrez. Sustituye a `usecases`, el de los apuntes |
-| `TimetableStore` guarda el JSON del horario, no el objeto | Como en el ajedrez. Así no hay que escribir la conversión de los cuatro horarios a JSON. Sustituye a la decisión de guardar objetos. `ContractStore` sigue recibiendo el objeto |
+| `TimetableStore` y `ContractStore` guardan el JSON, no el objeto | Como en el ajedrez. Así no hay que escribir la conversión de los cuatro horarios a JSON. Sustituye a la decisión de guardar objetos. |
+| El contrato guarda el id del horario, no el horario | El horario ya está en su tabla. Con una copia dentro del contrato, al cambiar uno el otro quedaría antiguo |
 | Los datos se guardan en MySQL, con Docker | Como en el ajedrez. Usa el puerto 3307, y Adminer el 8092, para no chocar con los del ajedrez |
 | `Timetable` está en `model` y no en `ports` | Es un concepto del dominio. Los `ports` son para lo que se necesita de fuera |
 | Cada tipo de horario es una clase | El guion pide reglas explícitas, no condicionales repartidos por la aplicación |
@@ -72,4 +73,4 @@ Las decisiones que aún hay que tomar están en [pendiente.md](pendiente.md#deci
 | 29 dic | Turnos y horarios corrido, partido y de guardias, con sus tests. Se corrigen los `pom.xml`, los nombres de los paquetes y el `.gitignore` |
 | 29 dic | Se crea esta documentación |
 | 30 dic | Horario rotatorio, contrato, estado del contrato y operaciones de crear un contrato, con su validación, y crear un horario, y lectura del horario corrido desde JSON, con sus tests |
-| 31 dic | Lectura del horario partido, las guardias y el rotatorio desde JSON y elección del tipo de horario. Respuesta 400 si el horario no se puede leer. Consulta de los turnos de un día y primeras rutas HTTP. Los horarios se guardan en MySQL. Todo con sus tests |
+| 31 dic | Lectura del horario partido, las guardias y el rotatorio desde JSON y elección del tipo de horario. Respuesta 400 si el horario no se puede leer. Consulta de los turnos de un día y primeras rutas HTTP. Los horarios se guardan en MySQL. Ruta para crear contratos, que también se guardan. Todo con sus tests |
