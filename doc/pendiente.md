@@ -4,9 +4,9 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: leer del JSON las guardias y el horario rotatorio.** `JsonOnCallTimetableDeserializer` y `JsonRotatingTimetableDeserializer` están escritas, pero no están en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
+**Siguiente tarea: responder 400 si el JSON del horario está mal escrito, el tipo no existe o se repite una fecha.** Los cambios en `JsonTimetableDeserializer` y `CreateTimetableOperation` están escritos, pero no están en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
 
-Después va responder 400 si el JSON está mal escrito o el tipo no existe.
+Después va rechazar un horario corrido o partido sin días o con un día que no existe. Ahora se acepta.
 
 ## Plan hasta la entrega
 
