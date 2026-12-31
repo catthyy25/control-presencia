@@ -16,7 +16,11 @@ public class JsonTimetableDeserializer implements TimetableDeserializer {
 
     @Override
     public Timetable deserialize(String data) {
-        return deserializers.get(typeOf(data)).deserialize(data);
+        try {
+            return deserializers.get(typeOf(data)).deserialize(data);
+        } catch (RuntimeException e) {
+            throw new IllegalArgumentException("Invalid timetable", e);
+        }
     }
 
     private String typeOf(String data) {

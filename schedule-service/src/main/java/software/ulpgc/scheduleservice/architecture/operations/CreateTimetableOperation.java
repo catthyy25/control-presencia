@@ -18,7 +18,11 @@ public class CreateTimetableOperation implements Operation {
 
     @Override
     public Output execute(Input input) {
-        return create(UUID.randomUUID().toString(), timetableIn(input));
+        try {
+            return create(UUID.randomUUID().toString(), timetableIn(input));
+        } catch (IllegalArgumentException e) {
+            return new Response(400, e.getMessage().getBytes());
+        }
     }
 
     private Output create(String id, Timetable timetable) {

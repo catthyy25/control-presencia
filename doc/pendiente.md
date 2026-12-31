@@ -4,9 +4,9 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: responder 400 si el JSON del horario está mal escrito, el tipo no existe o se repite una fecha.** Los cambios en `JsonTimetableDeserializer` y `CreateTimetableOperation` están escritos, pero no están en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
+**Siguiente tarea: rechazar un horario corrido o partido sin `days` o con un día que no existe.** Ahora se acepta. Los cambios en sus DTO y sus lectores están escritos, pero no están en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
 
-Después va rechazar un horario corrido o partido sin días o con un día que no existe. Ahora se acepta.
+Después va consultar un horario.
 
 ## Plan hasta la entrega
 
@@ -23,7 +23,6 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 
 ## Arreglos pequeños
 
-- [ ] IntelliJ usa el JDK 26 en este proyecto y los `pom.xml` piden el 27. Se cambia en la configuración del proyecto.
 - [ ] `JAVA_HOME` apunta al JDK 25. Mientras siga así, hay que cambiarlo en cada terminal, como explica `CLAUDE.md`.
 - [ ] Poner `persistence` y `serialization` en el mismo sitio en todos los servicios: dentro de `infrastructure/adapters` o directamente en `infrastructure`.
 - [ ] Conectar el repositorio a GitHub. Hasta entonces, los commits solo están en un ordenador.
