@@ -1,7 +1,6 @@
 package software.ulpgc.scheduleservice.infrastructure.adapters.dtos;
 
-import java.time.DayOfWeek;
-import java.util.Set;
+import java.util.List;
 
-public record ContinuousTimetableDto(String start, String end, Set<DayOfWeek> days) {
+public record ContinuousTimetableDto(String start, String end, List<String> days) {
 }

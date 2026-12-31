@@ -1,7 +1,6 @@
 package software.ulpgc.scheduleservice.infrastructure.adapters.dtos;
 
-import java.time.DayOfWeek;
-import java.util.Set;
+import java.util.List;
 
-public record SplitTimetableDto(String morningStart, String morningEnd, String afternoonStart, String afternoonEnd, Set<DayOfWeek> days) {
+public record SplitTimetableDto(String morningStart, String morningEnd, String afternoonStart, String afternoonEnd, List<String> days) {
 }

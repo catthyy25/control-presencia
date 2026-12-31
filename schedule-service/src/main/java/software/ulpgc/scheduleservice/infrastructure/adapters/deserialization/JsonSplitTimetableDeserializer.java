@@ -7,6 +7,10 @@ import software.ulpgc.scheduleservice.architecture.model.timetables.SplitTimetab
 import software.ulpgc.scheduleservice.architecture.ports.TimetableDeserializer;
 import software.ulpgc.scheduleservice.infrastructure.adapters.dtos.SplitTimetableDto;
 
+import java.time.DayOfWeek;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 public class JsonSplitTimetableDeserializer implements TimetableDeserializer {
     @Override
     public Timetable deserialize(String data) {
@@ -14,7 +18,7 @@ public class JsonSplitTimetableDeserializer implements TimetableDeserializer {
     }
 
     private Timetable timetableFrom(SplitTimetableDto dto) {
-        return new SplitTimetable(morningOf(dto), afternoonOf(dto), dto.days());
+        return new SplitTimetable(morningOf(dto), afternoonOf(dto), daysOf(dto));
     }
 
     private Shift morningOf(SplitTimetableDto dto) {
@@ -23,5 +27,9 @@ public class JsonSplitTimetableDeserializer implements TimetableDeserializer {
 
     private Shift afternoonOf(SplitTimetableDto dto) {
         return Shift.of(dto.afternoonStart(), dto.afternoonEnd());
+    }
+
+    private Set<DayOfWeek> daysOf(SplitTimetableDto dto) {
+        return dto.days().stream().map(DayOfWeek::valueOf).collect(Collectors.toSet());
     }
 }

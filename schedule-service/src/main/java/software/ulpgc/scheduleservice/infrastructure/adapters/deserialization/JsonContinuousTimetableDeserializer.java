@@ -7,6 +7,10 @@ import software.ulpgc.scheduleservice.architecture.model.timetables.ContinuousTi
 import software.ulpgc.scheduleservice.architecture.ports.TimetableDeserializer;
 import software.ulpgc.scheduleservice.infrastructure.adapters.dtos.ContinuousTimetableDto;
 
+import java.time.DayOfWeek;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 public class JsonContinuousTimetableDeserializer implements TimetableDeserializer {
     @Override
     public Timetable deserialize(String data) {
@@ -14,6 +18,10 @@ public class JsonContinuousTimetableDeserializer implements TimetableDeserialize
     }
 
     private Timetable timetableFrom(ContinuousTimetableDto dto) {
-        return new ContinuousTimetable(Shift.of(dto.start(), dto.end()), dto.days());
+        return new ContinuousTimetable(Shift.of(dto.start(), dto.end()), daysOf(dto));
+    }
+
+    private Set<DayOfWeek> daysOf(ContinuousTimetableDto dto) {
+        return dto.days().stream().map(DayOfWeek::valueOf).collect(Collectors.toSet());
     }
 }

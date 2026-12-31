@@ -34,7 +34,7 @@ public class ContractValidatorTest {
     @Test
     @DisplayName("A malformed id is rejected")
     void shouldRejectInvalidId() {
-        assertThat(validator.errorIn(with("employeeId", "ana")::get)).contains("Invalid id");
+        assertThat(validator.errorIn(with("employeeId", "abc")::get)).contains("Invalid id");
         assertThat(validator.errorIn(with("organizationId", "shop")::get)).contains("Invalid id");
     }
 

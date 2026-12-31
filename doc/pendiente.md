@@ -4,9 +4,9 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: rechazar un horario corrido o partido sin `days` o con un día que no existe.** Ahora se acepta. Los cambios en sus DTO y sus lectores están escritos, pero no están en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
+**Siguiente tarea: consultar los turnos de un horario en una fecha.** `RetrieveShiftsOperation` está escrita, pero no está en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto.
 
-Después va consultar un horario.
+Después van guardar los datos en la base de datos y las rutas HTTP.
 
 ## Plan hasta la entrega
 
