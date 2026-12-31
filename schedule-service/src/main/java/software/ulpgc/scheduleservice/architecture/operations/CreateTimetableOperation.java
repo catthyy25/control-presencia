@@ -1,7 +1,6 @@
 package software.ulpgc.scheduleservice.architecture.operations;
 
 import software.ulpgc.scheduleservice.architecture.Operation;
-import software.ulpgc.scheduleservice.architecture.model.Timetable;
 import software.ulpgc.scheduleservice.architecture.ports.TimetableDeserializer;
 import software.ulpgc.scheduleservice.architecture.ports.TimetableStore;
 
@@ -19,18 +18,19 @@ public class CreateTimetableOperation implements Operation {
     @Override
     public Output execute(Input input) {
         try {
-            return create(UUID.randomUUID().toString(), timetableIn(input));
+            return create(UUID.randomUUID().toString(), validTimetableIn(input));
         } catch (IllegalArgumentException e) {
             return new Response(400, e.getMessage().getBytes());
         }
     }
 
-    private Output create(String id, Timetable timetable) {
+    private Output create(String id, String timetable) {
         store.save(id, timetable);
         return new Response(201, id.getBytes());
     }
 
-    private Timetable timetableIn(Input input) {
-        return deserializer.deserialize(input.get("timetable"));
+    private String validTimetableIn(Input input) {
+        deserializer.deserialize(input.get("timetable"));
+        return input.get("timetable");
     }
 }

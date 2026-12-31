@@ -25,7 +25,7 @@ public class CreateContractOperationTest {
             new OnCallTimetable(Shift.of("08:00", "08:00"), Set.of(LocalDate.of(2027, 1, 9)));
     private final List<Contract> saved = new ArrayList<>();
     private final Operation operation =
-            new CreateContractOperation(saved::add, new InMemoryTimetableStore(Map.of("office", TIMETABLE)), new ContractValidator());
+            new CreateContractOperation(saved::add, new InMemoryTimetableStore(Map.of("office", "{}")), data -> TIMETABLE, new ContractValidator());
 
     @Test
     @DisplayName("Returns 201 and saves the contract")

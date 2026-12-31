@@ -1,0 +1,21 @@
+services:
+  mysql-db:
+    image: mysql:8.4
+    container_name: presencia-mysql
+    environment:
+      MYSQL_DATABASE: control_presencia
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - ./db/mysql:/var/lib/mysql
+
+  adminer:
+    image: adminer
+    container_name: presencia-adminer
+    ports:
+      - "127.0.0.1:8092:8080"
+    depends_on:
+      - mysql-db

@@ -2,6 +2,8 @@ package software.ulpgc.scheduleservice.architecture.operations;
 
 import software.ulpgc.scheduleservice.architecture.Operation;
 import software.ulpgc.scheduleservice.architecture.model.Shift;
+import software.ulpgc.scheduleservice.architecture.model.Timetable;
+import software.ulpgc.scheduleservice.architecture.ports.TimetableDeserializer;
 import software.ulpgc.scheduleservice.architecture.ports.TimetableStore;
 
 import java.time.LocalDate;
@@ -9,9 +11,11 @@ import java.util.stream.Collectors;
 
 public class RetrieveShiftsOperation implements Operation {
     private final TimetableStore store;
+    private final TimetableDeserializer deserializer;
 
-    public RetrieveShiftsOperation(TimetableStore store) {
+    public RetrieveShiftsOperation(TimetableStore store, TimetableDeserializer deserializer) {
         this.store = store;
+        this.deserializer = deserializer;
     }
 
     @Override
@@ -22,9 +26,13 @@ public class RetrieveShiftsOperation implements Operation {
     }
 
     private String shiftsIn(Input input) {
-        return store.load(input.get("id")).shiftsOn(LocalDate.parse(input.get("date"))).stream()
+        return timetableIn(input).shiftsOn(LocalDate.parse(input.get("date"))).stream()
                 .map(this::textOf)
                 .collect(Collectors.joining("\n"));
+    }
+
+    private Timetable timetableIn(Input input) {
+        return deserializer.deserialize(store.load(input.get("id")));
     }
 
     private String textOf(Shift shift) {

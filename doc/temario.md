@@ -12,7 +12,7 @@ Lo que se explica en los vídeos de las katas está en [videos-clase.md](videos-
 | Abierto/cerrado (OCP) | Ampliar sin modificar lo que ya funciona | Un tipo de horario nuevo es una clase nueva. No se tocan `Timetable` ni los otros horarios. Para leerlo del JSON se añade su lector al `Map` de `JsonTimetableDeserializer`, sin cambiar esa clase |
 | Sustitución de Liskov (LSP) | Cualquier subtipo vale donde se espera el tipo | En `TimetableTest`, los horarios se usan como `Timetable`. También en `RotatingTimetableTest` |
 | Segregación de interfaces (ISP) | Interfaces pequeñas | `Timetable` tiene un solo método |
-| Inversión de dependencias (DIP) | Depender de interfaces, no de detalles | `CreateContractOperation` recibe `ContractStore` y `TimetableStore` por el constructor. Sus tests usan almacenes en memoria |
+| Inversión de dependencias (DIP) | Depender de interfaces, no de detalles | `CreateContractOperation` recibe `ContractStore` y `TimetableStore` por el constructor. Sus tests usan almacenes en memoria. `Main` es el único sitio donde se elige el almacén |
 | Composición sobre herencia | Tener un objeto en vez de heredar | `SplitTimetable` contiene dos `Shift`. Ningún horario hereda de otro |
 | DRY | No repetir código | La duración de un turno se calcula solo en `Shift` |
 | YAGNI | No añadir lo que aún no hace falta | Se quitó de `Timetable` un método que sumaba horas y nadie usaba |
@@ -25,7 +25,8 @@ Lo que se explica en los vídeos de las katas está en [videos-clase.md](videos-
 |---|---|---|
 | Factory Method | Crear objetos con un método estático | `Shift.of("08:00", "15:00")` |
 | Command | Cada acción es un objeto | `CreateContractOperation` implementa `Operation` y se lanza con `execute` |
-| Adapter | Aislar una librería detrás de una interfaz propia | Los lectores de JSON, como `JsonSplitTimetableDeserializer`, esconden Gson detrás de `TimetableDeserializer`. Falta para HTTP, la base de datos y el QR |
+| Adapter | Aislar una librería detrás de una interfaz propia | Los lectores de JSON, como `JsonSplitTimetableDeserializer`, esconden Gson detrás de `TimetableDeserializer`. `JavalinContextInput` esconde Javalin detrás de `Operation.Input`. `SqlTimetableStore` esconde MySQL detrás de `TimetableStore`. Falta para el QR |
+| Strategy | Cambiar una parte del comportamiento pasando otro objeto | `SqlTimetableStore` recibe un `SqlDialect`. Para otra base de datos se escribe otro dialecto |
 
 En los apuntes, Factory Method lleva el constructor privado. `Shift` es un `record` público y no puede tenerlo, así que también se puede crear con `new`.
 

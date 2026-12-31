@@ -20,10 +20,10 @@ La kata 2, de ficheros y codificación, solo haría falta si se leen o exportan 
 
 | Idea | Minuto | Aquí |
 |---|---|---|
-| `PreparedStatement` con `?` evita la inyección SQL | [1:20](https://www.youtube.com/watch?v=4TsOA7whoWc&t=80s) | Aún no hay base de datos |
+| `PreparedStatement` con `?` evita la inyección SQL | [1:20](https://www.youtube.com/watch?v=4TsOA7whoWc&t=80s) | `SqlRunner` y `MySqlDialect` |
 | El puerto dice qué se necesita y no cómo se hace | [2:14](https://www.youtube.com/watch?v=4TsOA7whoWc&t=134s) | Un puerto para guardar horarios y otro para fichajes |
-| El adaptador recibe la conexión y un `SqlDialect`, con las sentencias de cada motor | [2:33](https://www.youtube.com/watch?v=4TsOA7whoWc&t=153s) | Irá en `infrastructure` |
-| MySQL y Adminer se arrancan con Docker Compose | [4:32](https://www.youtube.com/watch?v=4TsOA7whoWc&t=272s) | Si se elige MySQL |
+| El adaptador recibe la conexión y un `SqlDialect`, con las sentencias de cada motor | [2:33](https://www.youtube.com/watch?v=4TsOA7whoWc&t=153s) | `SqlTimetableStore` y `MySqlDialect` |
+| MySQL y Adminer se arrancan con Docker Compose | [4:32](https://www.youtube.com/watch?v=4TsOA7whoWc&t=272s) | `docker-compose.yaml` |
 
 ## Kata 5: NGINX, Consul y Docker
 

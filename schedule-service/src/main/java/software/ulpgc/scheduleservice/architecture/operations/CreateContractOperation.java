@@ -4,6 +4,7 @@ import software.ulpgc.scheduleservice.architecture.Operation;
 import software.ulpgc.scheduleservice.architecture.domain.ContractValidator;
 import software.ulpgc.scheduleservice.architecture.model.Contract;
 import software.ulpgc.scheduleservice.architecture.ports.ContractStore;
+import software.ulpgc.scheduleservice.architecture.ports.TimetableDeserializer;
 import software.ulpgc.scheduleservice.architecture.ports.TimetableStore;
 
 import java.time.LocalDate;
@@ -13,11 +14,13 @@ import java.util.UUID;
 public class CreateContractOperation implements Operation {
     private final ContractStore contracts;
     private final TimetableStore timetables;
+    private final TimetableDeserializer deserializer;
     private final ContractValidator validator;
 
-    public CreateContractOperation(ContractStore contracts, TimetableStore timetables, ContractValidator validator) {
+    public CreateContractOperation(ContractStore contracts, TimetableStore timetables, TimetableDeserializer deserializer, ContractValidator validator) {
         this.contracts = contracts;
         this.timetables = timetables;
+        this.deserializer = deserializer;
         this.validator = validator;
     }
 
@@ -44,6 +47,6 @@ public class CreateContractOperation implements Operation {
                 UUID.fromString(input.get("organizationId")),
                 LocalDate.parse(input.get("start")),
                 LocalDate.parse(input.get("end")),
-                timetables.load(input.get("timetableId")));
+                deserializer.deserialize(timetables.load(input.get("timetableId"))));
     }
 }

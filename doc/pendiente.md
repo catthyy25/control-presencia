@@ -4,9 +4,32 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: crear las rutas HTTP de los horarios y arrancar schedule-service.** `Main` y `JavalinContextInput` están escritas, pero no están en el proyecto. catthyy25 tiene que revisar el código, que está en el chat del proyecto, y dar permiso para añadir Javalin.
+**Siguiente tarea: crear contratos desde una ruta y guardarlos en MySQL.** Está preparado y enseñado, a la espera del visto bueno de catthyy25, y **no está en el proyecto**. El código está guardado en los archivos del proyecto de Claude, en `control-presencia-revision/paso-18`. Pasan sus 35 tests con Java 27 y se probó con MySQL 8.4. Lo que cambia:
 
-Después va guardar los datos en la base de datos. Hasta entonces, los horarios se perderían al parar el servicio.
+- `POST /contracts` responde 201 con el id, 404 si el horario no existe y 400 si los datos no son válidos.
+- `Contract` guarda `timetableId` en vez del `Timetable` entero.
+- `ContractStore` guarda el JSON, como `TimetableStore`. Se añaden `ContractSerializer`, `ContractDto`, `JsonContractSerializer` y `SqlContractStore`.
+- `JsonBodyReader` y `JavalinContextInput` pasan a ser los de match-service del ajedrez.
+
+**Orden después del contrato:**
+
+1. user-service y auth-service: cuentas, empresas, empleados e inicio de sesión.
+2. attendance-service: el código y el QR en la tablet, que duran un minuto y cada empleado usa una vez.
+3. incident-service: retrasos y ausencias.
+4. Las tres páginas.
+5. La entrega.
+
+## Historia que guía el proyecto
+
+Es una propuesta, para que cada paso sirva para algo que se vea:
+
+1. El dueño de una tienda crea su empresa y su horario partido.
+2. Contrata a Ana, un personaje inventado, con ese horario.
+3. Ana entra en su cuenta con el móvil y ficha con el código de la tablet.
+4. Llega tarde: ve «Entrada a las 09:20».
+5. El dueño ve el retraso y quién está presente.
+
+Quedan fuera la geolocalización, las nóminas y las vacaciones.
 
 ## Plan hasta la entrega
 
@@ -30,7 +53,8 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 ## 1. schedule-service
 
 - [ ] Excepciones a un horario. El guion las nombra y la rúbrica las cuenta.
-- [ ] Guardar los datos y crear las rutas HTTP.
+- [ ] Guardar los contratos en la base de datos.
+- [ ] Ruta para crear un contrato.
 
 ## 2. user-service y auth-service
 
@@ -87,8 +111,8 @@ El guion pide tres, separadas:
 ## Decisiones por tomar
 
 - **¿Qué servicio crea y comprueba el código de fichar?** En los apuntes lo comprueba auth-service. En el diseño propuesto después, lo genera attendance-service.
-- **¿Dónde se guardan los datos?** Se ha propuesto MySQL, como en el ajedrez.
 - **¿Cuál es la idea propia?** Es obligatoria. Se ha propuesto fichar con un código o QR que cambia cada minuto y solo se ve en la empresa, para demostrar que el empleado está allí. Va junto con la empresa configurable.
+- **¿Qué puerto usa cada servicio?** Cada uno necesita el suyo para poder encenderlos a la vez. schedule-service usa el 8080. La propuesta para los demás está en [arquitectura.md](arquitectura.md#servicios).
 - **¿Qué margen hay antes de contar un retraso?** El guion no lo dice.
 
 ## README de la raíz
@@ -107,6 +131,10 @@ Vale un 15 % de la nota. El guion pide que tenga:
 Texto para los límites conocidos:
 
 > **Límite conocido:** un compañero presente en la empresa podría enviar el código a otra persona, que tendría menos de un minuto para usarlo. Para reducirlo, el código caduca y el responsable puede ver quién está presente. Una mejora futura sería exigir la conexión a la wifi de la empresa.
+
+> **Horario rotatorio:** la rotación está en los datos, no en la clase. Hay que apuntar el turno de cada fecha, porque el programa no calcula las semanas.
+
+> **Contratos:** todos necesitan fecha de fin. No hay contratos indefinidos.
 
 ## Cómo se evalúa
 

@@ -17,7 +17,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class RetrieveShiftsOperationTest {
     private static final Timetable SHOP = new SplitTimetable(
             Shift.of("09:00", "13:00"), Shift.of("17:00", "21:00"), Set.of(DayOfWeek.MONDAY));
-    private final Operation operation = new RetrieveShiftsOperation(new InMemoryTimetableStore(Map.of("shop", SHOP)));
+    private final Operation operation = new RetrieveShiftsOperation(
+            new InMemoryTimetableStore(Map.of("shop", "{}")), data -> SHOP);
 
     @Test
     @DisplayName("Returns 200 and the shifts of a working day")

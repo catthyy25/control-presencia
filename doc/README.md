@@ -26,4 +26,4 @@ Al terminar cada cosa (una regla, una ruta, un servicio):
 
 Si un documento y el código no coinciden, manda el código. Aquí no se escriben contraseñas, el contenido del `.env` ni datos de personas reales.
 
-Última revisión: 30 de diciembre de 2026.
+Última revisión: 31 de diciembre de 2026.

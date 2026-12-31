@@ -1,18 +1,17 @@
 package tests;
 
-import software.ulpgc.scheduleservice.architecture.model.Timetable;
 import software.ulpgc.scheduleservice.architecture.ports.TimetableStore;
 
 import java.util.Map;
 
-public record InMemoryTimetableStore(Map<String, Timetable> timetables) implements TimetableStore {
+public record InMemoryTimetableStore(Map<String, String> timetables) implements TimetableStore {
     @Override
-    public void save(String id, Timetable timetable) {
+    public void save(String id, String timetable) {
         timetables.put(id, timetable);
     }
 
     @Override
-    public Timetable load(String id) {
+    public String load(String id) {
         return timetables.get(id);
     }
 

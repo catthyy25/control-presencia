@@ -13,12 +13,12 @@ architecture/        lo esencial, sin librerías externas
 infrastructure/      lo que depende de fuera
   persistence/       guardar y leer datos
   serialization/     convertir objetos en texto y al revés
-Main                 unirá las piezas y definirá las rutas
+Main                 une las piezas y define las rutas
 ```
 
 La regla importante: `infrastructure` depende de `architecture`, nunca al revés.
 
-Por ahora solo hay clases en schedule-service. En `architecture` están `model`, `domain`, `operations`, `ports` y la interfaz `Operation`. En `infrastructure/adapters` están `deserialization`, que convierte JSON en objetos con Gson, y `dtos`, los datos tal como llegan en el JSON. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
+Por ahora solo hay clases en schedule-service. En `architecture` están `model`, `domain`, `operations`, `ports` y la interfaz `Operation`. En `infrastructure/adapters` están `deserialization`, que convierte JSON en objetos con Gson, `dtos`, los datos tal como llegan en el JSON, y `persistence`, que guarda los horarios en MySQL. `JavalinContextInput` lee los datos de cada petición. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
 
 En attendance-service, auth-service y calendar-service, `persistence` y `serialization` están dentro de `infrastructure/adapters`. En los otros tres están directamente en `infrastructure`. Falta elegir una de las dos formas.
 
@@ -32,6 +32,17 @@ En attendance-service, auth-service y calendar-service, `persistence` y `seriali
 | attendance-service | Fichajes, horas trabajadas e histórico |
 | incident-service | Retrasos, ausencias y olvidos de fichaje |
 | calendar-service | Días laborables, festivos y vacaciones |
+
+Cada servicio tendrá un puerto distinto. Solo el primero está en uso y los demás son una propuesta:
+
+| Servicio | Puerto |
+|---|---|
+| schedule-service | 8080 |
+| user-service | 8081 |
+| auth-service | 8082 |
+| attendance-service | 8083 |
+| incident-service | 8084 |
+| calendar-service | 8085 |
 
 Se comunicarán solo por HTTP y no compartirán clases, solo el UUID de cada cosa. Por ejemplo, un contrato guarda el UUID del empleado y el de la empresa, no los objetos.
 
@@ -96,7 +107,27 @@ Sale del diagrama de los apuntes de clase y aún no está programado. El reparto
 
 ## Rutas
 
-Todavía no hay ninguna. Estas son las que aparecen en los apuntes, con el estilo REST visto en clase:
+### Las que existen
+
+schedule-service, en el puerto 8080:
+
+| Método y ruta | Qué hace | Respuestas |
+|---|---|---|
+| `POST /timetables` | Crea un horario con el JSON que llega y devuelve su UUID | 201. 400 si el horario no es válido |
+| `GET /timetables/{id}/shifts?date=2027-01-04` | Devuelve los turnos de ese día, uno por línea (`09:00-13:00`). Vacío si no se trabaja | 200. 404 si el horario no existe. 400 si la fecha está mal o falta |
+
+El JSON cambia según el tipo de horario:
+
+```json
+{"type": "Continuous", "start": "08:00", "end": "15:00", "days": ["MONDAY"]}
+{"type": "Split", "morningStart": "09:00", "morningEnd": "13:00", "afternoonStart": "17:00", "afternoonEnd": "21:00", "days": ["MONDAY"]}
+{"type": "OnCall", "start": "20:00", "end": "08:00", "dates": ["2027-01-04"]}
+{"type": "Rotating", "shifts": [{"date": "2027-01-04", "start": "07:00", "end": "15:00"}]}
+```
+
+### Las previstas
+
+Son las que aparecen en los apuntes, con el estilo REST visto en clase:
 
 | Método y ruta | Qué hará |
 |---|---|
@@ -117,7 +148,13 @@ Cuando una ruta exista, aquí se apuntan también su puerto, su cuerpo JSON, sus
 
 ## Cómo compilar y probar
 
-Los comandos comprobados están en [CLAUDE.md](../CLAUDE.md#comandos). Todavía no hay nada que arrancar.
+Los comandos comprobados están en [CLAUDE.md](../CLAUDE.md#comandos). Solo se puede arrancar schedule-service, ejecutando su `Main`. Antes hay que:
+
+1. Copiar `.env.example` como `.env` y rellenar los tres valores. Git ignora el `.env`. Lo lee Docker, no Java.
+2. Encender MySQL y Adminer con `docker compose up -d`. Adminer se abre en `http://localhost:8092`.
+3. Poner `MYSQL_USER` y `MYSQL_PASSWORD`, con los mismos valores, en la configuración de ejecución de `Main`.
+
+Usa el puerto 8080, el mismo que game-service del ajedrez: no pueden estar encendidos a la vez.
 
 | Síntoma | Causa y solución |
 |---|---|

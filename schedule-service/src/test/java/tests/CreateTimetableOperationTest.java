@@ -26,6 +26,6 @@ public class CreateTimetableOperationTest {
     void shouldCreateTimetable() {
         Operation.Output output = operation.execute(key -> "office");
         assertThat(output.status()).isEqualTo(201);
-        assertThat(store.load(new String(output.result()))).isEqualTo(OFFICE);
+        assertThat(store.load(new String(output.result()))).isEqualTo("office");
     }
 }

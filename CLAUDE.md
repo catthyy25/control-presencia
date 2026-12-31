@@ -21,6 +21,8 @@ Este archivo describe el proyecto, pero manda el código: si algo no está progr
 - Java 27 (`maven.compiler.source` y `target` en cada `pom.xml`).
 - Maven multimódulo, `software.ulpgc:control-presencia:1.0`. Sin Maven Wrapper.
 - JUnit Jupiter 6.1.3 y AssertJ 3.27.7, solo para tests y solo en `schedule-service`.
+- En `schedule-service`: Gson 2.15.0, Javalin 7.2.4, slf4j-simple 2.0.20 y mysql-connector-j 26.10.0.
+- MySQL 8.4 y Adminer con Docker (`docker-compose.yaml`).
 
 ## Carpetas
 
@@ -57,7 +59,7 @@ $mvn = "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.2\plugins\maven-plugin\l
 
 - `-o` usa solo las dependencias ya descargadas. Sin `-o`, para descargarlas, no se ha probado.
 - `install` no se ha probado, porque escribe en el repositorio local de Maven (`~/.m2`).
-- Arranque: no hay comando, porque las clases `Main` no tienen método `main`.
+- Arranque: schedule-service se arranca con su `Main` desde IntelliJ, en el puerto 8080. Necesita MySQL encendido y las variables `MYSQL_USER` y `MYSQL_PASSWORD`. Los pasos están en `doc/arquitectura.md`. Los demás `Main` no tienen método `main`.
 
 ## Reglas de asistencia en el código
 
@@ -70,6 +72,8 @@ Rutas desde `schedule-service/src/main/java/software/ulpgc/scheduleservice/archi
 | Horario corrido: un turno en los días de la semana elegidos | `timetables/ContinuousTimetable.java` |
 | Horario partido: turno de mañana y de tarde en los días de la semana elegidos | `timetables/SplitTimetable.java` |
 | Guardias: un turno solo en fechas concretas | `timetables/OnCallTimetable.java` |
+| Rotatorio: un cuadrante con el turno de cada fecha. La clase no calcula las semanas | `timetables/RotatingTimetable.java` |
+| Un contrato vale desde su primer día hasta el último, incluidos. Siempre tiene fecha de fin | `Contract.java` |
 
 ## Convenciones
 
@@ -77,8 +81,9 @@ Rutas desde `schedule-service/src/main/java/software/ulpgc/scheduleservice/archi
   usa Java estándar y clases propias, sin librerías externas.
 - **Interfaces:** en `model` si son un concepto del dominio (`Timetable`); en `ports` si describen algo que
   se necesita del exterior.
-- **Nombres:** código, tests y commits en inglés. Paquetes en minúsculas y sin guiones (`scheduleservice`).
-- **Estilo:** `record` para los datos, métodos cortos con nombres que se explican solos, detalles en métodos
+- **Nombres:** código, tests (también sus datos) y commits en inglés. Los `.md`, en español. Se usan los nombres del
+  ajedrez, como `Operation` y `CreateContractOperation`. Paquetes en minúsculas y sin guiones (`scheduleservice`).
+- **Estilo:** `record` para los datos, métodos de una o dos líneas con nombres que se explican solos, detalles en métodos
   privados, método de fábrica `of` (`Shift.of("08:00", "15:00")`) y sin comentarios.
 - **Tests:** en `src/test/java/tests`, clases `<Clase>Test`, métodos `should...` con `@DisplayName` en inglés
   y `assertThat` de AssertJ.
@@ -89,8 +94,9 @@ Rutas desde `schedule-service/src/main/java/software/ulpgc/scheduleservice/archi
 - Una sola cosa cada vez. Si es grande, primero un plan corto.
 - Enseñar el código antes de incluirlo y esperar el visto bueno.
 - Seguir el estilo que ya hay y no añadir nada que no se haya pedido.
-- Probar los cambios antes de darlos por terminados y decir si algo falla.
-- Explicar en pocas frases qué se ha hecho y por qué.
+- Probar los cambios antes de darlos por terminados y decir si algo falla. Los tests se pasan siempre con Java 27.
+- Explicar en pocas frases qué se ha hecho y por qué, con un ejemplo de lo que vería una persona y comparándolo
+  con el ajedrez. Pocas clases nuevas cada vez.
 - No hacer commit ni push, añadir dependencias, cambiar la base de datos ni borrar datos sin preguntar.
 
 ## Seguridad
