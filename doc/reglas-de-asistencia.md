@@ -53,6 +53,18 @@ Al crear un contrato, `ContractValidator` responde con el primer error que encue
 
 Los casos están en `ContractTest`, `ContractStatusTest` y `ContractValidatorTest`.
 
+## Cuentas
+
+Al registrarse, `UserValidator`, de user-service, responde con el primer error que encuentra:
+
+| Regla | Error |
+|---|---|
+| El nombre y la contraseña son obligatorios | `Required fields are missing` |
+| El usuario tiene entre 3 y 20 letras, números o guiones bajos | `Invalid username` |
+| El correo lleva `@` y un dominio | `Invalid email` |
+
+Los casos están en `UserValidatorTest`. Falta comprobar que el usuario y el correo no estén repetidos.
+
 ## Fichar
 
 Está decidido, pero todavía no está en el código:

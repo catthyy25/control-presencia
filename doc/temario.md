@@ -9,7 +9,7 @@ Lo que se explica en los vídeos de las katas está en [videos-clase.md](videos-
 | Concepto | En pocas palabras | En el proyecto |
 |---|---|---|
 | Responsabilidad única (SRP) | Una clase, una sola razón para cambiar | `Shift` sabe de horas y cada horario sabe qué días se trabaja. `ContractValidator` comprueba los datos y `CreateContractOperation` crea el contrato |
-| Abierto/cerrado (OCP) | Ampliar sin modificar lo que ya funciona | Un tipo de horario nuevo es una clase nueva. No se tocan `Timetable` ni los otros horarios. Para leerlo del JSON se añade su lector al `Map` de `JsonTimetableDeserializer`, sin cambiar esa clase |
+| Abierto/cerrado (OCP) | Ampliar sin modificar lo que ya funciona | Un tipo de horario nuevo es una clase nueva. No se tocan `Timetable` ni los otros horarios. En `UserValidator`, una regla nueva es una línea más en la lista. Para leerlo del JSON se añade su lector al `Map` de `JsonTimetableDeserializer`, sin cambiar esa clase |
 | Sustitución de Liskov (LSP) | Cualquier subtipo vale donde se espera el tipo | En `TimetableTest`, los horarios se usan como `Timetable`. También en `RotatingTimetableTest` |
 | Segregación de interfaces (ISP) | Interfaces pequeñas | `Timetable` tiene un solo método. `SqlTimetableStore` y `SqlContractStore` piden cada uno solo las sentencias que usan, y `MySqlDialect` cumple las dos interfaces |
 | Inversión de dependencias (DIP) | Depender de interfaces, no de detalles | `CreateContractOperation` recibe `ContractStore` y `TimetableStore` por el constructor. Sus tests usan almacenes en memoria. `Main` es el único sitio donde se elige el almacén |

@@ -4,7 +4,7 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: user-service.** Cuentas, empresas y empleados. Aún no hay nada escrito.
+**Siguiente tarea: registrar y guardar la cuenta en user-service.** `User` y `UserValidator` ya están en el proyecto. Después van las empresas y los empleados.
 
 **Orden:**
 
