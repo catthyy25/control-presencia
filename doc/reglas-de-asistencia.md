@@ -67,6 +67,21 @@ Después, `CreateUserOperation` responde 409 si el usuario (`Username already ex
 
 Los casos están en `UserValidatorTest` y `CreateUserOperationTest`.
 
+Al entrar, `LoginOperation`, de auth-service, responde con el mismo 401 (`Invalid credentials`) si el usuario no existe o si la contraseña está mal. Así nadie averigua qué usuarios hay. Los casos están en `LoginOperationTest`.
+
+## Empresas y empleados
+
+| Regla | Respuesta |
+|---|---|
+| La empresa necesita un nombre | 400 `Required fields are missing` |
+| El propietario tiene que tener cuenta | 404 `User not found` |
+| El empleado necesita un puesto y un teléfono | 400 `Required fields are missing` |
+| El empleado tiene que tener cuenta | 404 `User not found` |
+| La empresa del empleado tiene que existir | 404 `Organization not found` |
+| Una persona no puede estar dos veces en la misma empresa | 409 `Employee already exists` |
+
+Los casos están en `CreateOrganizationOperationTest` y `CreateEmployeeOperationTest`.
+
 ## Fichar
 
 Está decidido, pero todavía no está en el código:

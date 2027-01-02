@@ -4,7 +4,15 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: el inicio de sesión, en auth-service.** Registrarse, crear una empresa y añadir empleados ya están hechos.
+**Siguiente tarea: el inicio de sesión, en auth-service.** Registrarse, crear una empresa y añadir empleados ya están hechos. La operación de entrar, también. Falta buscar la cuenta en MySQL y la ruta `POST /login`.
+
+**Lo próximo, paso a paso:**
+
+1. `MySqlSessionHandler`, en auth-service: el adaptador que busca la cuenta en la tabla `users`, con el usuario o el correo, y compara la contraseña cifrada. Como en login-service del ajedrez. Aún no está escrito.
+2. `Main` de auth-service, en el puerto 8082, con la ruta `POST /login`. Necesita Gson, Javalin, slf4j-simple y mysql-connector-j en su `pom.xml`: hay que pedir permiso antes.
+3. Decidir cómo recuerda el sistema quién ha entrado. Está en [decisiones por tomar](#decisiones-por-tomar).
+
+El código se enseña poco a poco en el chat. Solo se pone en la carpeta con el visto bueno de catthyy25, que también hace los commits.
 
 **Orden:**
 
@@ -111,6 +119,8 @@ Además, junto a las páginas:
 
 ## Decisiones por tomar
 
+- **¿Cómo recuerda el sistema quién ha entrado?** En el ajedrez no hay sesión segura: el navegador guarda los datos y los servicios se los creen. Aquí, con eso, alguien podría fichar por otra persona. La propuesta es que, al entrar, auth-service cree un identificador de sesión al azar y los demás servicios lo comprueben.
+- **¿Hacer antes la página de registrarse y entrar?** Se ha propuesto hacerla justo después del inicio de sesión, para ver algo antes que las otras páginas.
 - **¿Qué servicio crea y comprueba el código de fichar?** En los apuntes lo comprueba auth-service. En el diseño propuesto después, lo genera attendance-service.
 - **¿Cuál es la idea propia?** Es obligatoria. Se ha propuesto fichar con un código o QR que cambia cada minuto y solo se ve en la empresa, para demostrar que el empleado está allí. Va junto con la empresa configurable.
 - **¿Qué puerto usa cada servicio?** Cada uno necesita el suyo para poder encenderlos a la vez. schedule-service usa el 8080. La propuesta para los demás está en [arquitectura.md](arquitectura.md#servicios).

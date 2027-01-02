@@ -20,7 +20,7 @@ Este archivo describe el proyecto, pero manda el código: si algo no está progr
 
 - Java 27 (`maven.compiler.source` y `target` en cada `pom.xml`).
 - Maven multimódulo, `software.ulpgc:control-presencia:1.0`. Sin Maven Wrapper.
-- JUnit Jupiter 6.1.3 y AssertJ 3.27.7, solo para tests, en `schedule-service` y `user-service`.
+- JUnit Jupiter 6.1.3 y AssertJ 3.27.7, solo para tests, en `schedule-service`, `user-service` y `auth-service`.
 - En `schedule-service` y `user-service`: Gson 2.15.0, Javalin 7.2.4, slf4j-simple 2.0.20 y mysql-connector-j 26.10.0.
 - MySQL 8.4 y Adminer con Docker (`docker-compose.yaml`).
 
