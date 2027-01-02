@@ -11,6 +11,11 @@ public record InMemoryUserStore(Map<String, String> users, String takenUsername,
     }
 
     @Override
+    public boolean exists(String id) {
+        return users.containsKey(id);
+    }
+
+    @Override
     public boolean existsUsername(String username) {
         return username.equals(takenUsername);
     }

@@ -18,6 +18,11 @@ public class SqlUserStore implements UserStore {
     }
 
     @Override
+    public boolean exists(String id) {
+        return runner.run(dialect.existsUser(), id).isPresent();
+    }
+
+    @Override
     public boolean existsUsername(String username) {
         return runner.run(dialect.existsUsername(), username).isPresent();
     }
@@ -30,6 +35,7 @@ public class SqlUserStore implements UserStore {
     public interface SqlDialect {
         String createUserTable();
         String saveUser();
+        String existsUser();
         String existsUsername();
         String existsEmail();
     }

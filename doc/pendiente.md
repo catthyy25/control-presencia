@@ -4,7 +4,7 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: crear una empresa en user-service.** Registrarse ya funciona. Aún no hay nada escrito de la empresa. Después van los empleados.
+**Siguiente tarea: los empleados, en user-service.** Registrarse y crear una empresa ya están hechos. Aún no hay nada escrito de los empleados.
 
 **Orden:**
 
@@ -52,7 +52,8 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 ## 2. user-service y auth-service
 
 - [ ] Perfil: consultar y cambiar los datos de la cuenta.
-- [ ] Crear una empresa y añadir empleados.
+- [ ] Añadir empleados a una empresa.
+- [ ] Sacar el propietario de la sesión, y no del JSON, al crear una empresa.
 - [ ] Inicio de sesión con el usuario o el correo, más la contraseña.
 - [ ] Que solo el propietario pueda cambiar su empresa.
 
@@ -97,6 +98,7 @@ Además, junto a las páginas:
 
 - [ ] Datos de prueba con los tres casos del guion: oficina, tienda o restaurante, y hospital. Sin datos de personas reales.
 - [ ] Configuración de ejemplo sin contraseñas, para que el profesor pueda arrancarlo.
+- [ ] Meter también los servicios en Docker, para que todo arranque con el `.env` y `docker compose up`, sin poner variables en IntelliJ. Lo pidió catthyy25. En el ajedrez solo están en Docker MySQL, Adminer y NGINX.
 - [ ] `README.md` en la raíz.
 - [ ] Diagrama de clases UML.
 - [ ] Prueba desde una copia limpia, y otra reiniciando los servicios para ver que los datos siguen.
