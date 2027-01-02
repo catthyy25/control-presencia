@@ -21,7 +21,7 @@ Este archivo describe el proyecto, pero manda el código: si algo no está progr
 - Java 27 (`maven.compiler.source` y `target` en cada `pom.xml`).
 - Maven multimódulo, `software.ulpgc:control-presencia:1.0`. Sin Maven Wrapper.
 - JUnit Jupiter 6.1.3 y AssertJ 3.27.7, solo para tests, en `schedule-service` y `user-service`.
-- En `schedule-service`: Gson 2.15.0, Javalin 7.2.4, slf4j-simple 2.0.20 y mysql-connector-j 26.10.0.
+- En `schedule-service` y `user-service`: Gson 2.15.0, Javalin 7.2.4, slf4j-simple 2.0.20 y mysql-connector-j 26.10.0.
 - MySQL 8.4 y Adminer con Docker (`docker-compose.yaml`).
 
 ## Carpetas
@@ -59,7 +59,7 @@ $mvn = "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.2\plugins\maven-plugin\l
 
 - `-o` usa solo las dependencias ya descargadas. Sin `-o`, para descargarlas, no se ha probado.
 - `install` no se ha probado, porque escribe en el repositorio local de Maven (`~/.m2`).
-- Arranque: schedule-service se arranca con su `Main` desde IntelliJ, en el puerto 8080. Necesita MySQL encendido y las variables `MYSQL_USER` y `MYSQL_PASSWORD`. Los pasos están en `doc/arquitectura.md`. Los demás `Main` no tienen método `main`.
+- Arranque: schedule-service (8080) y user-service (8081) se arrancan con su `Main` desde IntelliJ. Necesitan MySQL encendido y las variables `MYSQL_USER` y `MYSQL_PASSWORD`. Los pasos están en `doc/arquitectura.md`. Los demás `Main` no tienen método `main`.
 
 ## Reglas de asistencia en el código
 

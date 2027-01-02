@@ -4,7 +4,7 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: guardar la cuenta en MySQL y crear la ruta para registrarse.** `CreateUserOperation` ya está en el proyecto. Aún no hay nada escrito del resto. Después van las empresas y los empleados.
+**Siguiente tarea: crear una empresa en user-service.** Registrarse ya funciona. Aún no hay nada escrito de la empresa. Después van los empleados.
 
 **Orden:**
 
@@ -51,7 +51,7 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 
 ## 2. user-service y auth-service
 
-- [ ] Registro y perfil.
+- [ ] Perfil: consultar y cambiar los datos de la cuenta.
 - [ ] Crear una empresa y añadir empleados.
 - [ ] Inicio de sesión con el usuario o el correo, más la contraseña.
 - [ ] Que solo el propietario pueda cambiar su empresa.

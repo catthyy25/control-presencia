@@ -18,7 +18,7 @@ Main                 une las piezas y define las rutas
 
 La regla importante: `infrastructure` depende de `architecture`, nunca al revés.
 
-Por ahora solo hay clases en schedule-service y user-service. En user-service están `User`, `UserValidator`, `CreateUserOperation`, sus puertos y, en `infrastructure/adapters/security`, `Sha256PasswordHasher`. En schedule-service, en `architecture` están `model`, `domain`, `operations`, `ports` y la interfaz `Operation`. En `infrastructure/adapters` están `deserialization`, que convierte JSON en objetos con Gson, `dtos`, los datos tal como llegan en el JSON, `serialization`, que convierte objetos en JSON, y `persistence`, que guarda los horarios y los contratos en MySQL. `JavalinContextInput` lee los datos de cada petición. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
+Por ahora solo hay clases en schedule-service y user-service. En user-service están `User`, `UserValidator`, `CreateUserOperation`, sus puertos y, en `infrastructure/adapters`, `security`, que cifra la contraseña, y las mismas carpetas que en schedule-service menos `dtos`. En schedule-service, en `architecture` están `model`, `domain`, `operations`, `ports` y la interfaz `Operation`. En `infrastructure/adapters` están `deserialization`, que convierte JSON en objetos con Gson, `dtos`, los datos tal como llegan en el JSON, `serialization`, que convierte objetos en JSON, y `persistence`, que guarda los horarios y los contratos en MySQL. `JavalinContextInput` lee los datos de cada petición. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
 
 En attendance-service, auth-service y calendar-service, `persistence` y `serialization` están dentro de `infrastructure/adapters`. En los otros tres están directamente en `infrastructure`. Falta elegir una de las dos formas.
 
@@ -33,7 +33,7 @@ En attendance-service, auth-service y calendar-service, `persistence` y `seriali
 | incident-service | Retrasos, ausencias y olvidos de fichaje |
 | calendar-service | Días laborables, festivos y vacaciones |
 
-Cada servicio tendrá un puerto distinto. Solo el primero está en uso y los demás son una propuesta:
+Cada servicio tendrá un puerto distinto. Los dos primeros están en uso y los demás son una propuesta:
 
 | Servicio | Puerto |
 |---|---|
@@ -132,6 +132,16 @@ El JSON de un horario cambia según el tipo de horario:
 {"type": "Rotating", "shifts": [{"date": "2027-01-04", "start": "07:00", "end": "15:00"}]}
 ```
 
+user-service, en el puerto 8081:
+
+| Método y ruta | Qué hace | Respuestas |
+|---|---|---|
+| `POST /users` | Crea una cuenta y devuelve su UUID | 201. 409 si el usuario o el correo ya existen. 400 si falta un dato, no es válido o el JSON está mal escrito |
+
+```json
+{"name": "Ana", "email": "ana@example.com", "username": "ana_shop", "password": "<contraseña>"}
+```
+
 ### Las previstas
 
 Son las que aparecen en los apuntes, con el estilo REST visto en clase:
@@ -155,13 +165,13 @@ Cuando una ruta exista, aquí se apuntan también su puerto, su cuerpo JSON, sus
 
 ## Cómo compilar y probar
 
-Los comandos comprobados están en [CLAUDE.md](../CLAUDE.md#comandos). Solo se puede arrancar schedule-service, ejecutando su `Main`. Antes hay que:
+Los comandos comprobados están en [CLAUDE.md](../CLAUDE.md#comandos). Se pueden arrancar schedule-service y user-service, cada uno ejecutando su `Main`. Antes hay que:
 
 1. Copiar `.env.example` como `.env` y rellenar los tres valores. Git ignora el `.env`. Lo lee Docker, no Java.
 2. Encender MySQL y Adminer con `docker compose up -d`. Adminer se abre en `http://localhost:8092`.
-3. Poner `MYSQL_USER` y `MYSQL_PASSWORD`, con los mismos valores, en la configuración de ejecución de `Main`.
+3. Poner `MYSQL_USER` y `MYSQL_PASSWORD`, con los mismos valores, en la configuración de ejecución de cada `Main`.
 
-Usa el puerto 8080, el mismo que game-service del ajedrez: no pueden estar encendidos a la vez.
+Usan los puertos 8080 y 8081, los mismos que game-service y player-service del ajedrez: no pueden estar encendidos a la vez.
 
 | Síntoma | Causa y solución |
 |---|---|
