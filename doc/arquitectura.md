@@ -18,7 +18,7 @@ Main                 une las piezas y define las rutas
 
 La regla importante: `infrastructure` depende de `architecture`, nunca al revés.
 
-Por ahora solo hay clases en schedule-service y user-service. En user-service están `User`, `Organization`, `UserValidator`, `CreateUserOperation`, `CreateOrganizationOperation`, sus puertos y, en `infrastructure/adapters`, `security`, que cifra la contraseña, y las mismas carpetas que en schedule-service menos `dtos`. En schedule-service, en `architecture` están `model`, `domain`, `operations`, `ports` y la interfaz `Operation`. En `infrastructure/adapters` están `deserialization`, que convierte JSON en objetos con Gson, `dtos`, los datos tal como llegan en el JSON, `serialization`, que convierte objetos en JSON, y `persistence`, que guarda los horarios y los contratos en MySQL. `JavalinContextInput` lee los datos de cada petición. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
+Por ahora solo hay clases en schedule-service y user-service. En user-service están `User`, `Organization`, `Employee`, `UserValidator`, `CreateUserOperation`, `CreateOrganizationOperation`, `CreateEmployeeOperation`, sus puertos y, en `infrastructure/adapters`, `security`, que cifra la contraseña, y las mismas carpetas que en schedule-service menos `dtos`. En schedule-service, en `architecture` están `model`, `domain`, `operations`, `ports` y la interfaz `Operation`. En `infrastructure/adapters` están `deserialization`, que convierte JSON en objetos con Gson, `dtos`, los datos tal como llegan en el JSON, `serialization`, que convierte objetos en JSON, y `persistence`, que guarda los horarios y los contratos en MySQL. `JavalinContextInput` lee los datos de cada petición. Lo demás son carpetas vacías, que git no guarda: en una copia nueva del repositorio no aparecen hasta que tengan archivos.
 
 En attendance-service, auth-service y calendar-service, `persistence` y `serialization` están dentro de `infrastructure/adapters`. En los otros tres están directamente en `infrastructure`. Falta elegir una de las dos formas.
 
@@ -100,8 +100,7 @@ Sale del diagrama de los apuntes de clase y aún no está programado. El reparto
 
 | Clase | Qué es | Servicio |
 |---|---|---|
-| `Employee` | La persona que trabaja, con su rol | user-service |
-| `Contact` | Su teléfono y su correo | user-service |
+| `Contact` | El teléfono y el correo del empleado | user-service |
 | `Building` | El edificio donde trabaja el empleado | user-service |
 
 ## Rutas

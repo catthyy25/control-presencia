@@ -44,4 +44,9 @@ public class MySqlDialect implements SqlUserStore.SqlDialect, SqlOrganizationSto
     public String saveOrganization() {
         return "INSERT INTO organizations (id, data) VALUES (?, ?)";
     }
+
+    @Override
+    public String existsOrganization() {
+        return "SELECT 1 FROM organizations WHERE id = ?";
+    }
 }

@@ -17,8 +17,14 @@ public class SqlOrganizationStore implements OrganizationStore {
         runner.run(dialect.saveOrganization(), id, organization);
     }
 
+    @Override
+    public boolean exists(String id) {
+        return runner.run(dialect.existsOrganization(), id).isPresent();
+    }
+
     public interface SqlDialect {
         String createOrganizationTable();
         String saveOrganization();
+        String existsOrganization();
     }
 }

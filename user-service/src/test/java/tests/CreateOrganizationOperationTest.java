@@ -16,7 +16,7 @@ public class CreateOrganizationOperationTest {
     private static final String UNKNOWN = "22222222-2222-2222-2222-222222222222";
     private final Map<String, String> saved = new HashMap<>();
     private final Operation operation = new CreateOrganizationOperation(
-            saved::put, new InMemoryUserStore(Map.of(OWNER, "{}"), "other", "other@example.com"), new JsonOrganizationSerializer());
+            new InMemoryOrganizationStore(saved), new InMemoryUserStore(Map.of(OWNER, "{}"), "other", "other@example.com"), new JsonOrganizationSerializer());
 
     @Test
     @DisplayName("Returns 201 and saves the organization with its owner")
