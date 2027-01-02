@@ -6,16 +6,22 @@ import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 import software.ulpgc.userservice.architecture.Operation;
 import software.ulpgc.userservice.architecture.domain.UserValidator;
+import software.ulpgc.userservice.architecture.operations.CreateEmployeeOperation;
 import software.ulpgc.userservice.architecture.operations.CreateOrganizationOperation;
 import software.ulpgc.userservice.architecture.operations.CreateUserOperation;
+import software.ulpgc.userservice.architecture.ports.EmployeeStore;
 import software.ulpgc.userservice.architecture.ports.OrganizationStore;
 import software.ulpgc.userservice.architecture.ports.UserStore;
 import software.ulpgc.userservice.infrastructure.adapters.JavalinContextInput;
+import software.ulpgc.userservice.infrastructure.adapters.persistence.SqlEmployeeStore;
 import software.ulpgc.userservice.infrastructure.adapters.persistence.SqlOrganizationStore;
 import software.ulpgc.userservice.infrastructure.adapters.persistence.SqlRunner;
 import software.ulpgc.userservice.infrastructure.adapters.persistence.SqlUserStore;
-import software.ulpgc.userservice.infrastructure.adapters.persistence.dialects.MySqlDialect;
+import software.ulpgc.userservice.infrastructure.adapters.persistence.dialects.MySqlEmployeeDialect;
+import software.ulpgc.userservice.infrastructure.adapters.persistence.dialects.MySqlOrganizationDialect;
+import software.ulpgc.userservice.infrastructure.adapters.persistence.dialects.MySqlUserDialect;
 import software.ulpgc.userservice.infrastructure.adapters.security.Sha256PasswordHasher;
+import software.ulpgc.userservice.infrastructure.adapters.serialization.JsonEmployeeSerializer;
 import software.ulpgc.userservice.infrastructure.adapters.serialization.JsonOrganizationSerializer;
 import software.ulpgc.userservice.infrastructure.adapters.serialization.JsonUserSerializer;
 
@@ -25,8 +31,9 @@ import java.sql.SQLException;
 
 public class Main {
     private static final SqlRunner runner = createRunner();
-    private static final UserStore users = new SqlUserStore(runner, new MySqlDialect());
-    private static final OrganizationStore organizations = new SqlOrganizationStore(runner, new MySqlDialect());
+    private static final UserStore users = new SqlUserStore(runner, new MySqlUserDialect());
+    private static final OrganizationStore organizations = new SqlOrganizationStore(runner, new MySqlOrganizationDialect());
+    private static final EmployeeStore employees = new SqlEmployeeStore(runner, new MySqlEmployeeDialect());
 
     static void main() {
         Javalin.create(Main::init).start(8081);
@@ -47,6 +54,8 @@ public class Main {
                 users, new JsonUserSerializer(), new Sha256PasswordHasher(), new UserValidator())));
         config.routes.post("/organizations", c -> execute(c, new CreateOrganizationOperation(
                 organizations, users, new JsonOrganizationSerializer())));
+        config.routes.post("/employees", c -> execute(c, new CreateEmployeeOperation(
+                employees, users, organizations, new JsonEmployeeSerializer())));
         config.routes.exception(JsonParseException.class, (e, c) -> c.status(400).result("Invalid JSON"));
     }
 

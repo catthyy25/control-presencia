@@ -136,10 +136,12 @@ user-service, en el puerto 8081:
 |---|---|---|
 | `POST /users` | Crea una cuenta y devuelve su UUID | 201. 409 si el usuario o el correo ya existen. 400 si falta un dato, no es válido o el JSON está mal escrito |
 | `POST /organizations` | Crea una empresa y devuelve su UUID | 201. 404 si el propietario no existe. 400 si falta el nombre o el JSON está mal escrito |
+| `POST /employees` | Añade una cuenta como empleada de una empresa y devuelve su UUID | 201. 404 si la cuenta o la empresa no existen. 409 si ya está en la empresa. 400 si falta el puesto o el teléfono, o el JSON está mal escrito |
 
 ```json
 {"name": "Ana", "email": "ana@example.com", "username": "ana_shop", "password": "<contraseña>"}
 {"name": "Shop", "ownerId": "<id de la cuenta>"}
+{"userId": "<id de la cuenta>", "organizationId": "<id de la empresa>", "role": "Seller", "phone": "<teléfono>"}
 ```
 
 ### Las previstas

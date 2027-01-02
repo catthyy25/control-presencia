@@ -7,13 +7,13 @@ Revisado el 30 de diciembre de 2026.
 | Servicio | Para qué será | Estado | Tests |
 |---|---|---|---|
 | schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, crear un contrato o un horario, leer del JSON los cuatro tipos, consultar los turnos de un día, tres rutas HTTP, y horarios y contratos guardados en MySQL | 35 |
-| user-service | Cuentas, empleados y empresas | En curso: registrarse y crear una empresa por HTTP, guardando las dos en MySQL. Añadir un empleado, aún sin ruta | 16 |
+| user-service | Cuentas, empleados y empresas | En curso: registrarse, crear una empresa y añadir empleados por HTTP, guardándolo todo en MySQL | 16 |
 | auth-service | Inicio de sesión | Solo el esqueleto | 0 |
 | attendance-service | Fichajes, horas trabajadas e histórico | Solo el esqueleto | 0 |
 | incident-service | Retrasos, ausencias y olvidos de fichaje | Solo el esqueleto | 0 |
 | calendar-service | Días laborables, festivos y vacaciones | Solo el esqueleto | 0 |
 
-Los 51 tests pasan con Java 27. schedule-service y user-service se pueden arrancar, con tres rutas y dos. Los horarios, los contratos, las cuentas y las empresas se guardan en MySQL, y siguen ahí al reiniciar el servicio. Todavía no hay páginas.
+Los 51 tests pasan con Java 27. schedule-service y user-service se pueden arrancar, con tres rutas cada uno. Los horarios, los contratos, las cuentas, las empresas y los empleados se guardan en MySQL, y siguen ahí al reiniciar el servicio. Todavía no hay páginas.
 
 «Solo el esqueleto» significa que tiene su `pom.xml`, sus carpetas y un `Main` vacío.
 
@@ -46,10 +46,11 @@ El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia
 - **Crear una cuenta:** `CreateUserOperation` comprueba los datos, cifra la contraseña, guarda la cuenta y responde 201 con el id. Si el usuario o el correo ya existen, responde 409.
 - **Contraseña:** `Sha256PasswordHasher` es el del ajedrez. Usa SHA-256 sin sal.
 - **Puertos:** `UserStore` guarda cuentas y busca repetidos, `PasswordHasher` cifra y `UserSerializer` convierte la cuenta en texto. `SqlUserStore` y `JsonUserSerializer` son sus adaptadores.
-- **Ruta HTTP:** `Main` arranca Javalin en el puerto 8081, con las rutas para registrarse y para crear una empresa.
+- **Ruta HTTP:** `Main` arranca Javalin en el puerto 8081, con las rutas para registrarse, crear una empresa y añadir un empleado.
 - **Base de datos:** la tabla `users` tiene el `id`, el JSON y una columna `username` que MySQL saca del JSON y no deja repetir. El correo se compara sin distinguir mayúsculas. Se probó a mano con MySQL 8.4, también en el equipo de catthyy25 el 2 de enero, sin tests automáticos.
 - **Empresa:** `Organization` guarda su nombre y el id de la cuenta de su propietario. `CreateOrganizationOperation` responde 201 con el id, 400 si falta el nombre y 404 si el propietario no existe. Se guarda en la tabla `organizations`. De momento, el `ownerId` llega en el JSON: saldrá de la sesión cuando haya inicio de sesión.
-- **Empleado:** `Employee` une una cuenta con una empresa y guarda su puesto y su teléfono. `CreateEmployeeOperation` responde 201 con el id, 400 si falta el puesto o el teléfono, 404 si la cuenta o la empresa no existen y 409 si esa persona ya está en la empresa. Aún no tiene ruta ni tabla.
+- **Empleado:** `Employee` une una cuenta con una empresa y guarda su puesto y su teléfono. `CreateEmployeeOperation` responde 201 con el id, 400 si falta el puesto o el teléfono, 404 si la cuenta o la empresa no existen y 409 si esa persona ya está en la empresa. Se guarda en la tabla `employees`. Aún no comprueba que quien lo añade sea el propietario, porque falta el inicio de sesión.
+- **SQL:** cada tabla de user-service tiene su clase, `MySqlUserDialect`, `MySqlOrganizationDialect` y `MySqlEmployeeDialect`, para que cada una tenga una sola responsabilidad.
 - **Tests:** `CreateEmployeeOperationTest` tiene 4. `CreateOrganizationOperationTest` tiene 3. `CreateUserOperationTest` tiene 5 y `UserValidatorTest`, 4. Pasan también en el equipo de catthyy25.
 
 ## Decisiones tomadas
@@ -88,4 +89,4 @@ Las decisiones que aún hay que tomar están en [pendiente.md](pendiente.md#deci
 | 29 dic | Se crea esta documentación |
 | 30 dic | Horario rotatorio, contrato, estado del contrato y operaciones de crear un contrato, con su validación, y crear un horario, y lectura del horario corrido desde JSON, con sus tests |
 | 31 dic | Lectura del horario partido, las guardias y el rotatorio desde JSON y elección del tipo de horario. Respuesta 400 si el horario no se puede leer. Consulta de los turnos de un día y primeras rutas HTTP. Los horarios se guardan en MySQL. Ruta para crear contratos, que también se guardan. Todo con sus tests |
-| 2 ene | Cuenta de usuario, reglas del registro y operación de crear la cuenta, en user-service, con sus tests. Ruta para registrarse y cuentas guardadas en MySQL. Lo mismo para crear una empresa. Operación de añadir un empleado, con sus tests |
+| 2 ene | Cuenta de usuario, reglas del registro y operación de crear la cuenta, en user-service, con sus tests. Ruta para registrarse y cuentas guardadas en MySQL. Lo mismo para crear una empresa. Añadir un empleado, con sus tests, su ruta y su tabla |

@@ -4,7 +4,7 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: los empleados, en user-service.** Registrarse y crear una empresa ya están hechos. La operación de añadir un empleado, también. Falta la ruta `POST /employees` y guardarlos en MySQL.
+**Siguiente tarea: el inicio de sesión, en auth-service.** Registrarse, crear una empresa y añadir empleados ya están hechos.
 
 **Orden:**
 
@@ -52,7 +52,7 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 ## 2. user-service y auth-service
 
 - [ ] Perfil: consultar y cambiar los datos de la cuenta.
-- [ ] Ruta `POST /employees` y tabla de empleados en MySQL.
+- [ ] Comprobar que solo el propietario de la empresa añade empleados. Necesita el inicio de sesión.
 - [ ] Sacar el propietario de la sesión, y no del JSON, al crear una empresa.
 - [ ] Inicio de sesión con el usuario o el correo, más la contraseña.
 - [ ] Que solo el propietario pueda cambiar su empresa.
