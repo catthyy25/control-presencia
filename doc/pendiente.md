@@ -4,7 +4,7 @@ En orden recomendado. Al terminar algo, se marca y se pasa a [estado.md](estado.
 
 ## Por dónde seguir
 
-**Siguiente tarea: registrar y guardar la cuenta en user-service.** `User` y `UserValidator` ya están en el proyecto. Después van las empresas y los empleados.
+**Siguiente tarea: guardar la cuenta en MySQL y crear la ruta para registrarse.** `CreateUserOperation` ya está en el proyecto. Aún no hay nada escrito del resto. Después van las empresas y los empleados.
 
 **Orden:**
 
@@ -64,6 +64,8 @@ Es una propuesta y depende de lo que se tarde en revisar cada paso.
 - [ ] Fichar la entrada y la salida. De cada fichaje se guardan fecha, hora, persona, tipo y origen.
 - [ ] Estado actual, histórico y horas trabajadas.
 - [ ] Guardar también las modificaciones, para saber qué se cambió. La rúbrica pide trazabilidad.
+
+Propuesta para que el móvil lea el QR sin programar un lector: el QR lleva una dirección web con el código dentro, y el móvil la abre con su cámara. El móvil y el ordenador tienen que estar en la misma wifi, y la dirección lleva la IP del ordenador, no `localhost`. Esa IP no se escribe en el código: va en la configuración.
 
 ## 4. incident-service
 
@@ -132,6 +134,8 @@ Texto para los límites conocidos:
 > **Horario rotatorio:** la rotación está en los datos, no en la clase. Hay que apuntar el turno de cada fecha, porque el programa no calcula las semanas.
 
 > **Contratos:** todos necesitan fecha de fin. No hay contratos indefinidos.
+
+> **Contraseñas:** se guardan con SHA-256, sin sal. Dos contraseñas iguales dan el mismo hash, y una fácil se puede adivinar probando. En una aplicación real se usaría uno más lento y con sal, como bcrypt.
 
 ## Cómo se evalúa
 

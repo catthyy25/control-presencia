@@ -63,7 +63,9 @@ Al registrarse, `UserValidator`, de user-service, responde con el primer error q
 | El usuario tiene entre 3 y 20 letras, números o guiones bajos | `Invalid username` |
 | El correo lleva `@` y un dominio | `Invalid email` |
 
-Los casos están en `UserValidatorTest`. Falta comprobar que el usuario y el correo no estén repetidos.
+Después, `CreateUserOperation` responde 409 si el usuario (`Username already exists`) o el correo (`Email already exists`) ya están registrados.
+
+Los casos están en `UserValidatorTest` y `CreateUserOperationTest`.
 
 ## Fichar
 

@@ -25,7 +25,7 @@ Lo que se explica en los vídeos de las katas está en [videos-clase.md](videos-
 |---|---|---|
 | Factory Method | Crear objetos con un método estático | `Shift.of("08:00", "15:00")` |
 | Command | Cada acción es un objeto | `CreateContractOperation` implementa `Operation` y se lanza con `execute` |
-| Adapter | Aislar una librería detrás de una interfaz propia | Los lectores de JSON, como `JsonSplitTimetableDeserializer`, esconden Gson detrás de `TimetableDeserializer`. `JavalinContextInput` esconde Javalin detrás de `Operation.Input`. `SqlTimetableStore` esconde MySQL detrás de `TimetableStore`. Falta para el QR |
+| Adapter | Aislar una librería detrás de una interfaz propia | Los lectores de JSON, como `JsonSplitTimetableDeserializer`, esconden Gson detrás de `TimetableDeserializer`. `JavalinContextInput` esconde Javalin detrás de `Operation.Input`. `SqlTimetableStore` esconde MySQL detrás de `TimetableStore`. `Sha256PasswordHasher` esconde el cifrado detrás de `PasswordHasher`. Falta para el QR |
 | Strategy | Cambiar una parte del comportamiento pasando otro objeto | `SqlTimetableStore` recibe un `SqlDialect`. Para otra base de datos se escribe otro dialecto |
 
 En los apuntes, Factory Method lleva el constructor privado. `Shift` es un `record` público y no puede tenerlo, así que también se puede crear con `new`.

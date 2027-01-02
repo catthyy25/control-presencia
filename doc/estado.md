@@ -7,13 +7,13 @@ Revisado el 30 de diciembre de 2026.
 | Servicio | Para qué será | Estado | Tests |
 |---|---|---|---|
 | schedule-service | Contratos, horarios y turnos | En curso: turnos, cuatro tipos de horario y contrato con su estado, crear un contrato o un horario, leer del JSON los cuatro tipos, consultar los turnos de un día, tres rutas HTTP, y horarios y contratos guardados en MySQL | 35 |
-| user-service | Cuentas, empleados y empresas | En curso: la cuenta y sus reglas. Aún no se puede arrancar | 4 |
+| user-service | Cuentas, empleados y empresas | En curso: la cuenta, sus reglas y crearla. Aún no se guarda en MySQL ni se puede arrancar | 9 |
 | auth-service | Inicio de sesión | Solo el esqueleto | 0 |
 | attendance-service | Fichajes, horas trabajadas e histórico | Solo el esqueleto | 0 |
 | incident-service | Retrasos, ausencias y olvidos de fichaje | Solo el esqueleto | 0 |
 | calendar-service | Días laborables, festivos y vacaciones | Solo el esqueleto | 0 |
 
-Los 39 tests pasan con Java 27. schedule-service se puede arrancar y tiene tres rutas. Los horarios y los contratos se guardan en MySQL, y siguen ahí al reiniciar el servicio. Todavía no hay páginas.
+Los 44 tests pasan con Java 27. schedule-service se puede arrancar y tiene tres rutas. Los horarios y los contratos se guardan en MySQL, y siguen ahí al reiniciar el servicio. Todavía no hay páginas.
 
 «Solo el esqueleto» significa que tiene su `pom.xml`, sus carpetas y un `Main` vacío.
 
@@ -43,7 +43,10 @@ El detalle de cada regla está en [reglas-de-asistencia.md](reglas-de-asistencia
 
 - **Cuenta:** `User` guarda el id, el nombre, el correo, el usuario y la contraseña, que irá cifrada con hash.
 - **Validación:** `UserValidator` comprueba los datos del registro con una lista de reglas y devuelve el primer error.
-- **Tests:** `UserValidatorTest` tiene 4.
+- **Crear una cuenta:** `CreateUserOperation` comprueba los datos, cifra la contraseña, guarda la cuenta y responde 201 con el id. Si el usuario o el correo ya existen, responde 409.
+- **Contraseña:** `Sha256PasswordHasher` es el del ajedrez. Usa SHA-256 sin sal.
+- **Puertos:** `UserStore` guarda cuentas y busca repetidos, `PasswordHasher` cifra y `UserSerializer` convierte la cuenta en texto. `UserStore` y `UserSerializer` aún no tienen adaptador.
+- **Tests:** `CreateUserOperationTest` tiene 5. `UserValidatorTest` tiene 4, que también pasan en el equipo de catthyy25.
 
 ## Decisiones tomadas
 
@@ -81,4 +84,4 @@ Las decisiones que aún hay que tomar están en [pendiente.md](pendiente.md#deci
 | 29 dic | Se crea esta documentación |
 | 30 dic | Horario rotatorio, contrato, estado del contrato y operaciones de crear un contrato, con su validación, y crear un horario, y lectura del horario corrido desde JSON, con sus tests |
 | 31 dic | Lectura del horario partido, las guardias y el rotatorio desde JSON y elección del tipo de horario. Respuesta 400 si el horario no se puede leer. Consulta de los turnos de un día y primeras rutas HTTP. Los horarios se guardan en MySQL. Ruta para crear contratos, que también se guardan. Todo con sus tests |
-| 2 ene | Cuenta de usuario y reglas del registro, en user-service, con sus tests |
+| 2 ene | Cuenta de usuario, reglas del registro y operación de crear la cuenta, en user-service, con sus tests |
